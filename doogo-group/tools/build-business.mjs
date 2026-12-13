@@ -1112,7 +1112,7 @@ ${c.direct ? `          <blockquote class="dt-leader-quote"><p>“제품과 브�
 `}          <div class="dt-leader-more">
             <dl class="dt-leader-dl">
 ${c.direct ? `              <div><dt>주요 이력</dt><dd><ul class="dt-career">${CEO_CAREER.map(t => `<li>${t}</li>`).join('')}</ul></dd></div>
-              <div><dt>운영 브랜드</dt><dd class="dt-dd-chips"><span class="dt-dd-chip${b.slug === 'campus' ? ' is-cur' : ''}"><span class="en">DOOGO CLASS</span>교육업</span><span class="dt-dd-chip${b.slug === 'food' ? ' is-cur' : ''}"><span class="en">DOOGOFOOD</span>유통</span></dd></div>
+              <div><dt>운영 브랜드</dt><dd class="dt-dd-chips"><span class="dt-dd-chip${b.slug === 'campus' ? ' is-cur' : ''}"><span class="en">DOOGO CLASS</span>교육업</span><span class="dt-dd-chip${b.slug === 'food' ? ' is-cur' : ''}"><span class="en">DOOGOFOOD</span>유통</span><span class="dt-dd-chip"><span class="en">셈 CFO</span>AI 재무 관리</span></dd></div>
               <div><dt>강의</dt><dd><span class="en nowrap">DOOGO CLASS</span> ‘문대표’ · 뉴질랜드 건기식 브랜딩</dd></div>`
     : `${LEADER_CAREER[c.key] ? `              <div><dt>주요 이력</dt><dd><ul class="dt-career">${LEADER_CAREER[c.key].map(t => `<li>${t}</li>`).join('')}</ul></dd></div>
 ` : ''}              <div><dt>주요 서비스</dt><dd class="dt-dd-chips">${b.scope.split(' · ').map(x => `<span class="dt-dd-chip is-svc">${nw(x)}</span>`).join('')}</dd></div>`}
