@@ -239,6 +239,12 @@ fieldset.ct-fs + fieldset.ct-fs { margin-top: 40px; border-top: 1px solid var(--
 .ct-type--wide .ct-type-k { font-size: .76rem; font-weight: 500; color: var(--muted); white-space: nowrap; }
 .ct-type--wide .ct-type-check { top: 50%; margin-top: -12px; }
 .ct-type--wide .ct-type-input:checked + .ct-type-card { border-style: solid; }
+/* 2026-12 플랫폼 추가: 사업 8개 = 4칸 두 줄 → 마지막 줄은 그룹 제휴(.ct-type--pair) + 개인정보 반반 (2칸 화면에서는 각각 한 줄 전체) */
+.ct-type--pair, .ct-type--wide { grid-column: span 2; }
+.ct-type--pair .ct-type-card { flex-direction: row; align-items: center; gap: 14px; min-height: 0; padding: 14px 52px 14px 14px; }
+.ct-type--pair .ct-type-ico { margin-bottom: 0; }
+.ct-type--pair .ct-type-text { margin-top: 0; }
+.ct-type--pair .ct-type-check { top: 50%; margin-top: -12px; }
 
 .ct-type-hint {
   margin-top: 16px; padding: 14px 18px; border-radius: 12px; background: var(--ivory);
@@ -530,7 +536,7 @@ html:not(.js) .ct-faq-a { grid-template-rows: 1fr; visibility: visible; }
   .ct-desk-t { display: grid; gap: 1px; min-width: 0; }
   .ct-desk-t strong { font-size: .66rem; font-weight: 600; letter-spacing: .22em; color: var(--blue); }
   .ct-desk-t small { font-size: 1rem; font-weight: 700; letter-spacing: -.025em; color: var(--ink); }
-  .ct-desk-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 6px; margin-top: 12px; }
+  .ct-desk-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; margin-top: 12px; } /* 사업 8개 + 그룹 제휴 = 3칸 세 줄 */
   .ct-desk-grid a {
     display: grid; justify-items: center; align-content: center; gap: 6px; min-height: 70px; padding: 10px 2px;
     border-radius: 14px; background: var(--ivory); color: var(--ink);
@@ -599,9 +605,9 @@ html:not(.js) .ct-faq-a { grid-template-rows: 1fr; visibility: visible; }
   .ct-faq-tags li { grid-template-columns: minmax(0, 1fr); gap: 0; }
   .ct-faq-more { padding: 18px 18px 18px 20px; }
   .ct-faq-more .ico { width: 40px; height: 40px; padding: 11px; }
-  .ct-type--wide .ct-type-card { flex-direction: row; padding: 12px 44px 12px 12px; }
-  .ct-type--wide .ct-type-text { margin-top: 0; }
-  .ct-type--wide .ct-type-check { top: 50%; margin-top: -11px; }
+  .ct-type--wide .ct-type-card, .ct-type--pair .ct-type-card { flex-direction: row; padding: 12px 44px 12px 12px; }
+  .ct-type--wide .ct-type-text, .ct-type--pair .ct-type-text { margin-top: 0; }
+  .ct-type--wide .ct-type-check, .ct-type--pair .ct-type-check { top: 50%; margin-top: -11px; }
 }
 
 @media (max-width: 340px) {

@@ -98,7 +98,7 @@ main .note { color: var(--muted); }
 /* 1500px 이하에서는 위 글줄(.container)과 같은 폭으로 정렬, 그 이상에서만 넓게 펼침 */
 @media (max-width: 1500px) { .ab-hero-visual { max-width: calc(var(--container) + var(--gutter) * 2); } }
 
-/* 첫 화면 비주얼: 두고그룹 빌딩(3D) — 지주회사 DOOGO HOLDINGS 로비 위로 일곱 개 층에 사업이 하나씩 들어서 있습니다.
+/* 첫 화면 비주얼: 두고그룹 빌딩(3D) — 지주회사 DOOGO HOLDINGS 로비 위로 여덟 개 층에 사업이 하나씩 들어서 있습니다.
    정면(.ab-bld 의 층 · 유리 · 글자)은 평면 그대로 두어 글자가 선명하고, 그 뒤에 원근(perspective)을 건 입체 껍데기(.ab-3d)가
    오른쪽 옆면 · 옥상 바닥 · 간판 상자 · 옥탑 · 피뢰침 · 바닥판(그림자)을 그립니다. 정면 위에 오는 로비 캐노피만 .ab-3d--over.
    카메라(소실점)는 빌딩 오른쪽 위 — perspective-origin = (오른쪽 끝 + --ex, 위끝에서 --eye). 정면(z = 0)은 원근을 받아도 그대로라 흔들리지 않습니다.
@@ -112,7 +112,7 @@ main .note { color: var(--muted); }
    (--p 원근 거리 · --ex/--eye 카메라 위치 · --s 간판 배율은 위 값으로 계산) */
 .ab-stage-fig { position: relative; margin: 0; }
 .ab-stage {
-  --fh: 3.6cqw; --sp: .5cqw; --sh: 3.7cqw; --rh: 1.1cqw; --lh: 5.4cqw; --ph: 3cqw;
+  --fh: 3.25cqw; --sp: .5cqw; --sh: 3.7cqw; --rh: 1.1cqw; --lh: 5.4cqw; --ph: 3cqw;
   --bw: 27cqw; --nw: 2.9cqw; --lw: 1.05cqw; --pl: .55cqw; --ch: 1.5cqw; --bk: 1.4cqw; --cw: 18.4cqw;
   --gp: 1.1cqw; --f1: clamp(.64rem, .96cqw, .9rem); --f2: clamp(.58rem, .8cqw, .76rem); --fn: clamp(.56rem, .76cqw, .72rem);
   --dz: 10cqw; --k: 12; --sw: 3.4cqw; --rf: .9cqw; --gz: 3.4cqw; --gm: 1.8cqw; --gt: 1.1cqw; --cz: 1.6cqw; --cnt: .42cqw; --st: .9cqw; --ro: .45cqw;
@@ -121,7 +121,7 @@ main .note { color: var(--muted); }
   --p: calc(var(--dz) * var(--k)); --ex: calc(var(--sw) * (var(--k) + 1)); --eye: calc(var(--sh) - var(--rf) * (var(--k) + 1)); --s: calc(var(--k) / (var(--k) + 1));
   --drop: -1.6cqw; --slide: -1.4cqw; /* 등장: 층이 내려앉는 거리 · 간판이 밀려 나오는 거리 */
   --tx: 31cqw; --core-x: calc(var(--tx) + var(--bw) / 2); --core-y: 50%;
-  --rows: var(--sh) var(--rh) repeat(7, var(--fh)) var(--lh) var(--ph);
+  --rows: var(--sh) var(--rh) repeat(8, var(--fh)) var(--lh) var(--ph);
   position: relative; overflow: hidden; isolation: isolate; container-type: inline-size;
   aspect-ratio: 21 / 9; border-radius: clamp(18px, 2.4vw, 32px);
   background: linear-gradient(180deg, #A9C5E8 0%, #BFD5EE 42%, #D2E1F2 78%, #DAE5F3 100%);
@@ -230,9 +230,9 @@ main .note { color: var(--muted); }
   background: linear-gradient(180deg, rgba(2, 10, 28, .45), rgba(2, 10, 28, 0) 30%), linear-gradient(90deg, transparent calc(50% - .5px), rgba(255, 255, 255, .45) calc(50% - .5px) calc(50% + .5px), transparent calc(50% + .5px)), linear-gradient(180deg, #23406F, #0E2246);
   box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .12), inset var(--jb) 0 0 #8FA3C4;
 }
-/* 엘리베이터: 7F 유리 위끝 ~ 로비 바닥까지 세로 유리 샤프트 · 빛(.ab-lift-car)이 --k 층(0 = 로비)으로 오르내림 (about.js) */
+/* 엘리베이터: 8F 유리 위끝 ~ 로비 바닥까지 세로 유리 샤프트 · 빛(.ab-lift-car)이 --k 층(0 = 로비)으로 오르내림 (about.js) */
 .ab-lift {
-  position: absolute; left: var(--nw); width: var(--lw); top: calc(var(--sh) + var(--rh) + var(--sp)); height: calc(7 * var(--fh) + var(--lh) - var(--sp));
+  position: absolute; left: var(--nw); width: var(--lw); top: calc(var(--sh) + var(--rh) + var(--sp)); height: calc(8 * var(--fh) + var(--lh) - var(--sp));
   border-radius: 2px; overflow: hidden; pointer-events: none;
   background: linear-gradient(90deg, rgba(255, 255, 255, .06), rgba(255, 255, 255, .16) 50%, rgba(255, 255, 255, .06)), linear-gradient(180deg, #1D3560, #13264A);
   box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .1), inset calc(var(--jb) * .7) 0 0 #8FA3C4; transition: opacity .6s var(--ease);
@@ -244,7 +244,7 @@ main .note { color: var(--muted); }
   transition: translate var(--t, 1.6s) cubic-bezier(.5, 0, .25, 1);
 }
 /* 유리에 스치는 빛 (화면에 보일 때만) */
-.ab-sheen { position: absolute; left: calc(var(--nw) + var(--lw)); right: var(--pl); top: calc(var(--sh) + var(--rh)); height: calc(7 * var(--fh)); overflow: hidden; pointer-events: none; }
+.ab-sheen { position: absolute; left: calc(var(--nw) + var(--lw)); right: var(--pl); top: calc(var(--sh) + var(--rh)); height: calc(8 * var(--fh)); overflow: hidden; pointer-events: none; }
 .ab-sheen::before { content: ""; position: absolute; top: -10%; bottom: -10%; left: 0; width: 36%; background: linear-gradient(90deg, rgba(255, 255, 255, 0), rgba(255, 255, 255, .26) 50%, rgba(255, 255, 255, 0)); transform: translateX(-130%) skewX(-14deg); }
 
 /* ----- 입체 껍데기(.ab-3d): 정면과 같은 줄 격자 위에 면을 하나씩 세움 ----- 
@@ -259,7 +259,7 @@ main .note { color: var(--muted); }
 .ab-3d > i { grid-column: 1; position: relative; display: block; min-width: 0; justify-self: start; }
 /* 바닥판: 윗면(포장 줄눈 · 빌딩 발치 그늘 · 오른쪽으로 지는 그림자) · 앞면 · 오른쪽 면 */
 .ab-gd {
-  grid-row: 11; align-self: start; width: calc(100% + var(--gm) * 2); height: calc(var(--dz) + var(--gz) * 2); margin: 0 0 0 calc(var(--gm) * -1);
+  grid-row: 12; align-self: start; width: calc(100% + var(--gm) * 2); height: calc(var(--dz) + var(--gz) * 2); margin: 0 0 0 calc(var(--gm) * -1);
   transform-origin: 50% 0; transform: translateZ(calc((var(--dz) + var(--gz)) * -1)) rotateX(90deg);
   background:
     linear-gradient(90deg, rgba(11, 42, 102, .26), rgba(11, 42, 102, .03)) right 0 top var(--gz) / var(--gm) var(--dz) no-repeat,
@@ -268,8 +268,8 @@ main .note { color: var(--muted); }
     linear-gradient(180deg, #E9EFF8 0%, #F7FAFE 100%);
   box-shadow: 0 0 2.4cqw .4cqw rgba(30, 70, 140, .16);
 }
-.ab-gd-fr { grid-row: 11; align-self: start; width: calc(100% + var(--gm) * 2); height: var(--gt); margin-left: calc(var(--gm) * -1); transform: translateZ(var(--gz)); background: linear-gradient(180deg, #fff 0 1px, #D9E3F1 1px, #C3D1E6 100%); box-shadow: 0 1.2cqw 1.8cqw -1cqw rgba(9, 40, 100, .45); }
-.ab-gd-sd { grid-row: 11; align-self: start; width: calc(var(--dz) + var(--gz) * 2); height: var(--gt); margin-left: calc(100% + var(--gm)); transform-origin: 0 50%; transform: translateZ(var(--gz)) rotateY(90deg); background: linear-gradient(90deg, #AEBFD9, #C2D0E5); }
+.ab-gd-fr { grid-row: 12; align-self: start; width: calc(100% + var(--gm) * 2); height: var(--gt); margin-left: calc(var(--gm) * -1); transform: translateZ(var(--gz)); background: linear-gradient(180deg, #fff 0 1px, #D9E3F1 1px, #C3D1E6 100%); box-shadow: 0 1.2cqw 1.8cqw -1cqw rgba(9, 40, 100, .45); }
+.ab-gd-sd { grid-row: 12; align-self: start; width: calc(var(--dz) + var(--gz) * 2); height: var(--gt); margin-left: calc(100% + var(--gm)); transform-origin: 0 50%; transform: translateZ(var(--gz)) rotateY(90deg); background: linear-gradient(90deg, #AEBFD9, #C2D0E5); }
 /* 옥상: 바닥(난간 테두리 · 안쪽 그늘) · 난간 옆면 · 옥탑(기계실) 상자 · 피뢰침 */
 .ab-rf-tp {
   grid-row: 2; align-self: start; width: calc(100% + var(--ro) * 2); height: var(--dz); margin: 1px 0 0 calc(var(--ro) * -1);
@@ -324,7 +324,7 @@ main .note { color: var(--muted); }
 /* 로비 캐노피(정면 위): 블루 윗면 · 앞 모서리 — 출입문 위로 --cz 만큼 돌출 */
 .ab-3d--over > i {
   --cnw: calc((100% - var(--nw) - var(--lw) - var(--pl)) * .34);
-  grid-row: 10; align-self: start; width: var(--cnw);
+  grid-row: 11; align-self: start; width: var(--cnw);
   margin: calc(var(--sp) + (var(--lh) - var(--sp)) * .52 - var(--cnt)) 0 0 calc((var(--nw) + var(--lw) + 100% - var(--pl)) / 2 - var(--cnw) / 2);
 }
 .ab-cnp-tp { height: var(--cz); transform-origin: 50% 0; transform: rotateX(90deg); background: linear-gradient(180deg, #2C74EE, #5D9BFA); }
@@ -368,7 +368,7 @@ main .note { color: var(--muted); }
 .ab-stage-fig.has-hl .ab-sat:not(.is-hl) .ab-sat-link { opacity: .62; }
 
 /* 등장 (about.js: .is-armed → .is-gather → .is-gathered)
-   ① 바닥판 · 로비 · 1F … 7F · 난간 · 옥상 순으로 정면과 옆면이 함께 한 층씩 내려앉고(--f), 카메라는 높은 곳에서 제자리로 천천히 내려오며
+   ① 바닥판 · 로비 · 1F … 8F · 난간 · 옥상 순으로 정면과 옆면이 함께 한 층씩 내려앉고(--f), 카메라는 높은 곳에서 제자리로 천천히 내려오며
    ② 아래층부터 정면 · 옆면 유리에 불이 켜지고 엘리베이터 빛이 함께 오르고 ③ 불이 켜진 층의 간판이 브래킷과 함께 벽에서 밀려 나옵니다 */
 .ab-stage-fig.is-armed :is(.ab-fl, .ab-bld-roof, .ab-bld-top, .ab-3d > i) { opacity: 0; translate: 0 var(--drop); }
 .ab-stage-fig.is-armed .ab-lift { opacity: 0; }

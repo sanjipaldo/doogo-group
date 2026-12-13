@@ -119,7 +119,7 @@
     if (document.fonts && document.fonts.ready) document.fonts.ready.then(function () { layoutTimeline(); onScroll(); });
   }
 
-  /* ---------- 첫 화면 숫자: 1 지주회사 · 5 그룹사 · 7 사업영역 · 2 국가 ----------
+  /* ---------- 첫 화면 숫자: 1 지주회사 · 5 그룹사 · 8 사업영역 · 2 국가 ----------
      0 … n 숫자 띠를 transform 으로 굴려 올립니다(약 1.8초, 칸마다 0.15초 지연, 이징).
      화면에 30% 들어오면 시작하고, 완전히 벗어나는 순간 0 으로 되돌려 두었다가 다시 들어오면 또 굴립니다.
      숫자 아래 얇은 선은 .is-counted 로 왼쪽부터 그려집니다 — 첫 화면에서는 블록이 떠오른(fade-up) 뒤에 그려지도록 --line-base 로 늦춤. */
@@ -172,7 +172,7 @@
   /* 소개 문장 글자 새김(data-engrave)은 site.js 공용 (23차) */
 
   /* ---------- 히어로 무대: 두고그룹 빌딩 (3D — 평면 정면 + 원근 옆면 · 옥상 · 바닥판) ----------
-     지주회사 로비 위로 일곱 개 층(사업)이 쌓이고, 그룹사 다섯 곳은 옆면 뒤 모서리에 돌출 간판(카드)으로 붙습니다 — 위치는 CSS 격자(--rows) · 원근 변수라 계산 없음.
+     지주회사 로비 위로 여덟 개 층(사업)이 쌓이고, 그룹사 다섯 곳은 옆면 뒤 모서리에 돌출 간판(카드)으로 붙습니다 — 위치는 CSS 격자(--rows) · 원근 변수라 계산 없음.
      등장: .is-armed → .is-gather(정면 · 옆면 층 쌓기 · 카메라가 위에서 제자리로 · 아래층부터 불 켜기 · 엘리베이터 빛이 7F 까지 오름 · 간판) → .is-gathered
      그 뒤 화면에 보이는 동안만(.is-vis) 카메라가 아주 천천히 흔들리고(about.css 의 CSS 애니메이션) 엘리베이터가 층을 오가며 멈춘 층 번호가 밝아집니다
      (setTimeout 사슬 · CSS transition, rAF 없음). 움직임 멈추기면 카메라 · 엘리베이터 모두 제자리(최종 상태).
@@ -180,8 +180,8 @@
   if (stageFig) (function () {
     var car = $('.ab-lift-car', stageFig);
     if (!car) return;
-    var floors = $$('.ab-fl', stageFig); // 위(7F)부터 로비까지
-    var stops = floors.map(function (fl) { return $('.ab-fl-no', fl); }).reverse(); // [0] 로비 · [1] 1F … [7] 7F
+    var floors = $$('.ab-fl', stageFig); // 위(8F)부터 로비까지
+    var stops = floors.map(function (fl) { return $('.ab-fl-no', fl); }).reverse(); // [0] 로비 · [1] 1F … [8] 8F
     var linkOf = function (key) { var a = $('.ab-sat[data-co="' + key + '"] .ab-sat-link', stageFig); return a; };
 
     // 강조: 같은 data-co 의 층 · 간판
@@ -212,7 +212,7 @@
 
     // 엘리베이터: --k 층(0 = 로비)으로 --t 동안 이동 (about.css 의 .ab-lift-car translate)
     var liftK = 0, liftTimer = 0, liftOn = false, liftIdx = 0, built = false;
-    var tour = [3, 6, 1, 4, 0, 5, 2, 7]; // 들르는 층 순서 (반복)
+    var tour = [3, 6, 1, 8, 4, 0, 5, 2, 7]; // 들르는 층 순서 (반복)
     var mark = function (k) { stops.forEach(function (s, i) { if (s) s.classList.toggle('is-stop', i === k); }); };
     var liftTo = function (k, ms) { car.style.setProperty('--t', ms + 'ms'); car.style.setProperty('--k', k); liftK = k; };
     var liftStep = function () {
@@ -248,9 +248,9 @@
             gathered = true;
             // 첫 화면에서는 무대가 떠오르는(data-reveal scale, --d .2s) 동안 조금 기다렸다가 짓기 시작합니다
             gTimers.push(setTimeout(function () { stageFig.classList.add('is-gather'); }, 220));
-            // 로비 불이 켜질 무렵 엘리베이터 빛이 출발해 아래층부터 켜지는 불과 함께 7F 까지 오릅니다
-            gTimers.push(setTimeout(function () { if (!motionOff()) liftTo(7, 1150); }, 220 + 900));
-            gTimers.push(setTimeout(function () { if (!motionOff()) mark(7); }, 220 + 2050));
+            // 로비 불이 켜질 무렵 엘리베이터 빛이 출발해 아래층부터 켜지는 불과 함께 8F 까지 오릅니다
+            gTimers.push(setTimeout(function () { if (!motionOff()) liftTo(8, 1150); }, 220 + 900));
+            gTimers.push(setTimeout(function () { if (!motionOff()) mark(8); }, 220 + 2050));
             gTimers.push(setTimeout(function () { stageFig.classList.add('is-gathered'); built = true; syncLift(); }, 220 + 2700));
           }
           syncLift();

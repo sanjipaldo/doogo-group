@@ -1,6 +1,6 @@
 /* =========================================================
    DOOGO GROUP — business.css (사업영역 목록)
-   사진 첫 화면(7개 사업 크로스페이드) + 사업 바로가기 · 사업 구조(지주회사 기초판 위 일곱 개 사업 블록) · 7개 사업 탭(고른 사업 하나의 소개 화면)
+   사진 첫 화면(8개 사업 크로스페이드) + 사업 바로가기 · 사업 구조(지주회사 기초판 위 여덟 개 사업 블록) · 8개 사업 탭(고른 사업 하나의 소개 화면)
    ========================================================= */
 
 .nowrap { white-space: nowrap; }
@@ -16,7 +16,7 @@
   padding: calc(var(--header-h) + clamp(44px, 5vw, 96px)) 0 var(--mt-clear);
 }
 .bz-hero-media { position: absolute; inset: 0; z-index: -2; overflow: hidden; background: var(--navy); }
-/* 7개 사업 사진 크로스페이드 (business.js): 새 사진이 위에서 1.2초 동안 나타나며 1.08 → 1로 6.5초에 걸쳐 가라앉음(Ken Burns).
+/* 8개 사업 사진 크로스페이드 (business.js): 새 사진이 위에서 1.2초 동안 나타나며 1.08 → 1로 6.5초에 걸쳐 가라앉음(Ken Burns).
    아래 사진은 새 사진이 다 덮은 뒤에 치웁니다 → 두 장이 함께 옅어지며 어두워지는 구간이 없음 */
 .bz-slides { position: absolute; inset: 0; }
 .bz-slide {
@@ -45,7 +45,7 @@
 .bz-hero-foot { margin-top: clamp(32px, 3.6vw, 60px); padding-top: 22px; border-top: 1px solid var(--line-dark); }
 .bz-jump-head { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 14px; margin-bottom: 16px; }
 .bz-jump-label { margin-right: auto; font-size: .9rem; font-weight: 600; color: var(--on-dark-2); }
-/* 그룹 구조: DOOGO HOLDINGS → 7개 사업영역 */
+/* 그룹 구조: DOOGO HOLDINGS → 8개 사업영역 */
 .bz-org { display: inline-flex; flex-wrap: wrap; align-items: center; gap: 6px 10px; }
 .bz-org-hold { display: inline-flex; align-items: center; height: 30px; padding: 0 12px; border-radius: 999px; background: rgba(111, 162, 242, .16); border: 1px solid rgba(111, 162, 242, .4); font-size: .74rem; font-weight: 600; letter-spacing: .18em; color: #fff; }
 .bz-org-arrow { display: inline-flex; color: var(--blue-300); }
@@ -65,12 +65,12 @@
 .bz-vtoggle .ico-play, .bz-vtoggle.is-paused .ico-pause { display: none; }
 .bz-vtoggle.is-paused .ico-play { display: block; margin-left: 2px; }
 
-/* 7개 사업 바로가기 카드 (7차 · 유리 카드)
+/* 8개 사업 바로가기 카드 (7차 · 유리 카드 · 2026-12 플랫폼 추가로 8개)
    - 기본: 반투명 유리 + 원형 아이콘 배지 · 번호 · 분야 이름 · 영문 브랜드 · 한 줄 설명 · 아래 화살표
    - 마우스 올림/포커스: 그 사업 사진이 카드 안에 서서히 나타남 · 그라데이션 테두리 빛 · 살짝 떠오름 · 화살표가 아래로 빠졌다 다시 들어옴
    - 지금 배경에 보이는 사업(.is-cur · business.js): 사진이 옅게 · 테두리 빛 · 설명 위 가는 선이 다음 사진까지 남은 시간만큼 차오름
-   - 넓은 화면(≥1241) 7개 한 줄 · 태블릿/휴대폰은 가로로 넘기는 한 줄(스냅) */
-.bz-jump { --jc-pad: 16px; --jc-h: 156px; --jc-badge: 38px; display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 10px; }
+   - 넓은 화면(≥1241) 8개 한 줄 · 태블릿/휴대폰은 가로로 넘기는 한 줄(스냅) */
+.bz-jump { --jc-pad: 16px; --jc-h: 156px; --jc-badge: 38px; display: grid; grid-template-columns: repeat(8, minmax(0, 1fr)); gap: 10px; }
 .bz-jump li { min-width: 0; }
 .bz-jump-item {
   position: relative; isolation: isolate; display: flex; flex-direction: column; height: 100%; min-height: var(--jc-h);
@@ -153,15 +153,15 @@
 .js .bz-hero-foot[data-reveal] .bz-jump li { opacity: 0; transform: translateY(26px) scale(.97); transition: opacity .8s var(--ease), transform .9s var(--ease); transition-delay: calc(var(--i, 0) * .07s + .45s); }
 .js .bz-hero-foot.is-in .bz-jump li { opacity: 1; transform: none; }
 .bz-jump li:nth-child(1) { --i: 0; } .bz-jump li:nth-child(2) { --i: 1; } .bz-jump li:nth-child(3) { --i: 2; } .bz-jump li:nth-child(4) { --i: 3; }
-.bz-jump li:nth-child(5) { --i: 4; } .bz-jump li:nth-child(6) { --i: 5; } .bz-jump li:nth-child(7) { --i: 6; }
+.bz-jump li:nth-child(5) { --i: 4; } .bz-jump li:nth-child(6) { --i: 5; } .bz-jump li:nth-child(7) { --i: 6; } .bz-jump li:nth-child(8) { --i: 7; }
 
-/* ---------- 2. 사업 구조 — 지주회사 기초판 위 일곱 개 사업 블록 (23차 · 가치사슬 3D 계단 대체) ----------
-   메시지: 지주회사 DOOGO HOLDINGS가 기초판처럼 받치고, 그 위에 일곱 개 사업이 엇갈려 맞물린 하나의 단단한 구조.
-   · 어두운 설계도(격자) 무대 · 흰 기초판(DOOGO HOLDINGS) · 블록 일곱 개(a.bz-st-block = 그 사업 상세 링크)
-   · 블록 재질: 흰색(.is-hold) = 지주회사 DOOGO HOLDINGS 운영(교육 · 유통, 기초판과 같은 재질) · 블루 = 그룹사 운영
+/* ---------- 2. 사업 구조 — 지주회사 기초판 위 여덟 개 사업 블록 (23차 · 가치사슬 3D 계단 대체 · 2026-12 8개) ----------
+   메시지: 지주회사 DOOGO HOLDINGS가 기초판처럼 받치고, 그 위에 여덟 개 사업이 엇갈려 맞물린 하나의 단단한 구조.
+   · 어두운 설계도(격자) 무대 · 흰 기초판(DOOGO HOLDINGS) · 블록 여덟 개(a.bz-st-block = 그 사업 상세 링크)
+   · 블록 재질: 흰색(.is-hold) = 지주회사 DOOGO HOLDINGS 운영(교육 · 플랫폼 · 유통, 기초판과 같은 재질) · 블루 = 그룹사 운영
    · 입체는 사선 투영(30°): 앞면 + 윗면(skewX) + 오른쪽 옆면(skewY) — .bz-st-geo 안의 <i>. 진짜 3D(preserve-3d)가 아니라
      글자가 늘 반듯하고, 겹침 순서는 '오른쪽 · 위쪽이 나중'(DOM 순서 · 2단 배치는 z-index)으로 맞춥니다.
-   · 넓은 화면(≥901): 아래 줄 01–04 · 위 줄 05–07이 반 칸씩 엇갈려 쌓임(벽돌 쌓기) · 900 이하: 두 칸 + 07은 한 줄 전체
+   · 넓은 화면(≥901): 아래 줄 01–04 · 위 줄 05–08이 반 칸씩 엇갈려 쌓임(벽돌 쌓기 · 9칸 격자) · 900 이하: 두 칸 네 줄
    · 상태(business.js): .is-armed 등장 대기 → .is-on 기초판이 올라옴 → 블록 .is-set 위에서 떨어져 → .is-lock 맞물림(이음새 빛)
      → .is-done 다 쌓이면 빛 한 줄기가 구조물을 훑고 지나감 · .is-vis 화면에 보일 때만 기초판 빛이 숨 쉬듯 (움직임 정책 ↓)
    · JS 없음 · 움직임 멈추기(html.motion-off): 처음부터 다 쌓인 상태 */
@@ -233,10 +233,10 @@
   background: radial-gradient(50% 50% at 50% 50%, rgba(37, 112, 236, .55), rgba(10, 93, 226, .12) 60%, transparent 75%);
 }
 .bz-st-blocks {
-  position: relative; z-index: 2; display: grid; grid-template-columns: repeat(8, minmax(0, 1fr)); grid-auto-rows: minmax(var(--bh), auto);
+  position: relative; z-index: 2; display: grid; grid-template-columns: repeat(9, minmax(0, 1fr)); grid-auto-rows: minmax(var(--bh), auto);
   gap: var(--g); margin: 0 calc(var(--ov) - var(--sx)) var(--sy) calc(var(--ov) + var(--sx));
 }
-/* 벽돌 쌓기: 아래 줄 01–04 (두 칸씩) · 위 줄 05–07 (반 칸 밀려 이음새 위에) · --sx 지나가는 빛 순서(왼쪽부터) */
+/* 벽돌 쌓기: 아래 줄 01–04 (두 칸씩) · 위 줄 05–08 (반 칸 밀려 이음새 위에) · --px 지나가는 빛 순서(왼쪽부터) */
 .bz-st-cell { position: relative; min-width: 0; display: flex; }
 .bz-st-cell:nth-child(1) { grid-area: 2 / 1 / 3 / 3; --px: 0; }
 .bz-st-cell:nth-child(2) { grid-area: 2 / 3 / 3 / 5; --px: 2; }
@@ -245,6 +245,7 @@
 .bz-st-cell:nth-child(5) { grid-area: 1 / 2 / 2 / 4; --px: 1; }
 .bz-st-cell:nth-child(6) { grid-area: 1 / 4 / 2 / 6; --px: 3; }
 .bz-st-cell:nth-child(7) { grid-area: 1 / 6 / 2 / 8; --px: 5; }
+.bz-st-cell:nth-child(8) { grid-area: 1 / 8 / 2 / 10; --px: 7; }
 .bz-st-cell:is(:hover, :focus-within) { z-index: 6; }
 
 /* 면 (블록 · 기초판 공통): 앞면 · 윗면 · 옆면 · 지나가는 빛 · 이음새 빛 */
@@ -377,7 +378,7 @@
 @keyframes bzStSweep { from { transform: translateX(-100%); } to { transform: translateX(100%); } }
 @keyframes bzStBreath { 0%, 100% { opacity: .7; } 50% { opacity: 1; } }
 
-/* ---------- 3. 7개 사업 — 탭 줄 + 고른 사업의 소개 화면 (14차 · 20차 강화) ----------
+/* ---------- 3. 8개 사업 — 탭 줄 + 고른 사업의 소개 화면 (14차 · 20차 강화) ----------
    탭 줄은 헤더 바로 아래에 붙어 따라오고(헤더가 숨으면 맨 위로), 고른 탭 뒤로 파란 그라데이션 알약(.bz-tab-ink)이
    늘어났다 줄어들며 옮겨 갑니다(빛이 주기적으로 훑고 지나감). 탭마다 사업 아이콘 배지 · 맨 아래 진행 막대(01→07).
    처음 보일 때 탭이 차례로 떠오름(.is-in). 1100 이하에서는 탭 줄 양끝에 이전 · 다음 화살표.
@@ -393,11 +394,11 @@
 }
 .site-header.is-hidden ~ main .bz-tabbar { top: 0; }
 .bz-tabbar.is-stuck { box-shadow: 0 14px 34px -24px rgba(11, 27, 51, .45); }
-/* 진행 막대: 지금 몇 번째 사업인지(01 → 07) */
+/* 진행 막대: 지금 몇 번째 사업인지(01 → 08) */
 .bz-tabbar-prog { position: absolute; left: 0; right: 0; bottom: -1px; height: 3px; pointer-events: none; background: rgba(10, 93, 226, .08); }
-.bz-tabbar-prog > span { display: block; width: 100%; height: 100%; transform-origin: 0 50%; transform: scaleX(var(--p, .1428)); background: linear-gradient(90deg, #6FA2F2, #0A5DE2 60%, #0742A3); border-radius: 0 3px 3px 0; transition: transform .8s var(--ease); }
+.bz-tabbar-prog > span { display: block; width: 100%; height: 100%; transform-origin: 0 50%; transform: scaleX(var(--p, .125)); background: linear-gradient(90deg, #6FA2F2, #0A5DE2 60%, #0742A3); border-radius: 0 3px 3px 0; transition: transform .8s var(--ease); }
 .bz-tabrow { display: flex; align-items: center; justify-content: center; gap: 10px; padding-block: 11px; }
-/* 탭 7개를 한 줄 캡슐(트랙) 안에 — 아이보리 바탕 위로 고른 탭만 파랗게 */
+/* 탭 8개를 한 줄 캡슐(트랙) 안에 — 아이보리 바탕 위로 고른 탭만 파랗게 */
 .bz-tabs {
   --fade-l: 0px; --fade-r: 0px;
   position: relative; flex: 0 1 auto; min-width: 0; display: flex; gap: 4px; padding: 5px;
@@ -514,7 +515,7 @@
 .bz-panel:focus-visible { outline: 2px solid rgba(10, 93, 226, .32); outline-offset: 3px; }
 
 .bz-media { position: relative; display: block; overflow: hidden; isolation: isolate; min-height: 580px; border-radius: var(--radius); background: var(--ivory-2); }
-@media (min-width: 1025px) { .bz-panels[style*="--bz-mh"] .bz-media { align-self: start; min-height: 0; height: var(--bz-mh); } } /* 24차: 일곱 사업 사진 높이 같게 (business.js) */
+@media (min-width: 1025px) { .bz-panels[style*="--bz-mh"] .bz-media { align-self: start; min-height: 0; height: var(--bz-mh); } } /* 24차: 여덟 사업 사진 높이 같게 (business.js) */
 .bz-media-inner { position: absolute; inset: -8% 0; transform: translate3d(0, var(--py, 0px), 0); will-change: transform; }
 .bz-media img { width: 100%; height: 100%; object-fit: cover; transition: transform 1.4s var(--ease); }
 .bz-panel:hover .bz-media img { transform: scale(1.04); }
@@ -645,7 +646,7 @@ html.motion-off .bz-media-video { display: none; }
 @keyframes bzPanelUp { from { opacity: 0; translate: 0 18px; } to { opacity: 1; translate: none; } }
 
 /* ---------- 반응형 ---------- */
-/* 사업 바로가기 (7차): 1241–1440은 카드 안 여백만 조금 줄여 7개 한 줄 유지 */
+/* 사업 바로가기 (7차): 1241–1440은 카드 안 여백만 조금 줄여 8개 한 줄 유지 */
 @media (max-width: 1440px) {
   .bz-jump { --jc-pad: 14px; --jc-badge: 36px; gap: 9px; }
   .bz-jump-txt strong { font-size: 1.06rem; }
@@ -751,7 +752,7 @@ html.motion-off .bz-media-video { display: none; }
   .bz-list-lead { font-size: .96rem; }
 }
 /* ---------- 사업 구조 반응형 (23차) ----------
-   ≥901 벽돌 쌓기 4 + 3 (폭에 맞춰 깊이 · 글자만 줄임) · ≤1100 머리(제목 | 숫자)가 위아래로 · ≤900 두 칸 쌓기(07은 한 줄 전체) */
+   ≥901 벽돌 쌓기 4 + 4 (폭에 맞춰 깊이 · 글자만 줄임) · ≤1100 머리(제목 | 숫자)가 위아래로 · ≤900 두 칸 네 줄 */
 @media (max-width: 1280px) {
   .bz-st { --dx: 22px; --DX: 42px; --ov: 28px; --sx: 10px; --bh: 156px; }
   .bz-st-block { padding: 15px 15px 13px; }
@@ -777,14 +778,12 @@ html.motion-off .bz-media-video { display: none; }
   .bz-st-stage { margin-top: 36px; padding-right: calc(var(--DX) * .8); padding-left: calc(var(--DX) * .2); }
   .bz-st-blocks { grid-template-columns: repeat(2, minmax(0, 1fr)); grid-auto-rows: auto; }
   .bz-st-cell:nth-child(n) { grid-area: auto; }
-  .bz-st-cell:nth-child(7) { grid-column: 1 / -1; }
   .bz-st-cell:nth-child(1) { z-index: 7; --px: 0; } .bz-st-cell:nth-child(2) { z-index: 8; --px: 2.2; }
   .bz-st-cell:nth-child(3) { z-index: 5; --px: .6; } .bz-st-cell:nth-child(4) { z-index: 6; --px: 2.8; }
   .bz-st-cell:nth-child(5) { z-index: 3; --px: 1.2; } .bz-st-cell:nth-child(6) { z-index: 4; --px: 3.4; }
-  .bz-st-cell:nth-child(7) { z-index: 1; --px: 1.8; }
+  .bz-st-cell:nth-child(7) { z-index: 1; --px: 1.8; } .bz-st-cell:nth-child(8) { z-index: 2; --px: 4; }
   .bz-st-cell:is(:hover, :focus-within) { z-index: 20; }
   .bz-st-block { min-height: 136px; padding: 13px 13px 12px; }
-  .bz-st-cell:nth-child(7) .bz-st-block { min-height: 0; }
   .bz-st-num { font-size: 1.25rem; }
   .bz-st-area { padding-top: 12px; font-size: 1rem; }
   .bz-st-op { margin-top: 10px; padding-top: 8px; }
@@ -812,7 +811,6 @@ html.motion-off .bz-media-video { display: none; }
   .bz-st-op-k { display: none; }
   .bz-st-op-n { letter-spacing: .02em; }
   .bz-st-go { width: 11px; height: 11px; }
-  .bz-st-cell:nth-child(7) .bz-st-op-k { display: inline; }
   .bz-st-base { padding: 14px 14px; }
   .bz-st-base-k { font-size: .56rem; padding: 4px 7px; }
   .bz-st-base-n { font-size: 1.02rem; letter-spacing: .1em; }
@@ -828,7 +826,7 @@ html.motion-off .bz-media-video { display: none; }
   .bz-st-area { font-size: .92rem; }
   .bz-st-op { font-size: .56rem; }
   .bz-st-op-n { letter-spacing: 0; }
-  .bz-st-cell:not(:nth-child(7)) .bz-st-go { display: none; }
+  .bz-st-go { display: none; }
   .bz-st-block { padding-inline: 9px; }
   .bz-st-stage { padding-right: calc(var(--DX) * .6); padding-left: 0; }
 }
@@ -893,7 +891,7 @@ html.motion-off .bz-panel:hover .bz-media img { transform: none; }
    22차 · 마무리 배너 '맞는 창구로 연결' — 컨시어지 (.cbx--pick.cbx--qc · build-business.mjs PICK_BAND)
    8칸 바둑판 대신 '하나 고르고 → 버튼 하나'.
    · 머리: 제목 + 3단계 안내(① 사업 고르기 → ② 내용 남기기 → ③ 담당자 회신 · 선을 따라 빛이 흐름)
-   · 본문(1025 이상): 흰 판 안에 왼쪽 메뉴(7개 사업 + 그룹 제휴 · 고른 줄 뒤로 블루 알약이 미끄러짐)
+   · 본문(1025 이상): 흰 판 안에 왼쪽 메뉴(8개 사업 + 그룹 제휴 · 고른 줄 뒤로 블루 알약이 미끄러짐)
                       + 오른쪽 어두운 카드(고른 창구 · 사진 · 상담 항목 · 큰 버튼 하나 — 버튼 자리는 늘 같은 곳)
    · 1024 이하: 메뉴가 가로로 넘기는 칩 한 줄 → 아래 카드 · 760 이하: 카드 사진이 위쪽 띠로
    · 스크립트 없음: 메뉴 항목 = 접수 화면 링크, 카드는 첫 창구만(.is-on) · 동작은 business.js '8)'

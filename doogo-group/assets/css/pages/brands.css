@@ -241,14 +241,14 @@ main section.bn-panel { scroll-margin-top: calc(var(--header-h) + var(--bn-tabs-
 .bn-chain::after { content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none; background: radial-gradient(90% 70% at 100% 0%, rgba(111, 162, 242, .5), transparent 60%); }
 .bn-chain-k { font-size: .7rem; font-weight: 600; letter-spacing: .2em; text-transform: uppercase; color: rgba(255, 255, 255, .78); }
 .bn-chain-t { font-size: clamp(1.4rem, 1.9vw, 1.8rem); font-weight: 800; line-height: 1.3; letter-spacing: -.04em; }
-/* 일곱 사업이 가운데 두고 심볼로 모이는 작은 궤도 (등장할 때 바깥에서 안으로 집결) */
+/* 여덟 사업이 가운데 두고 심볼로 모이는 작은 궤도 (등장할 때 바깥에서 안으로 집결 · 45도 간격) */
 .bn-chain-orbit { --r: 76px; position: relative; align-self: center; width: 188px; height: 188px; flex: none; margin-block: 6px; --sym-bg: #fff; --sym-fg: var(--blue); }
 .bn-co-ring { position: absolute; inset: 17px; border-radius: 50%; border: 1px dashed rgba(255, 255, 255, .34); }
 .bn-co-dot {
   --conv: 1.75;
   position: absolute; left: 50%; top: 50%; width: 34px; height: 34px; margin: -17px 0 0 -17px; display: grid; place-items: center; border-radius: 50%;
   background: rgba(255, 255, 255, .14); border: 1px solid rgba(255, 255, 255, .4); color: #fff;
-  transform: rotate(calc(var(--i) * 51.4286deg)) translateY(calc(var(--r) * -1 * var(--conv))) rotate(calc(var(--i) * -51.4286deg));
+  transform: rotate(calc(var(--i) * 45deg)) translateY(calc(var(--r) * -1 * var(--conv))) rotate(calc(var(--i) * -45deg));
   opacity: 0; transition: transform 1.1s var(--ease), opacity .6s var(--ease), background-color .4s var(--ease); transition-delay: calc(var(--i) * .07s + .2s);
 }
 .bn-co-dot svg { width: 16px; height: 16px; }
@@ -674,6 +674,32 @@ main .note { color: var(--muted); }
 .bn-pt-biz { font-size: .68rem; font-weight: 600; letter-spacing: .16em; color: var(--muted); white-space: nowrap; }
 .bn-pt-note { margin-top: 16px; }
 
+/* 한 그룹 타일 — 가로 배너(브랜드 8장이 줄을 꽉 채우는 4열 · 2열에서 마지막 줄 전체):
+   왼쪽 제목 · 가운데 궤도 · 오른쪽 흐름 칩과 바로가기 */
+@media (min-width: 1181px) {
+  .bn-card--chain { grid-column: 1 / -1; }
+  .bn-chain {
+    display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1.15fr); grid-template-rows: auto 1fr auto;
+    grid-template-areas: "k orbit steps" "t orbit steps" "end orbit go"; gap: 10px clamp(28px, 4vw, 64px); padding: 30px 34px 26px;
+  }
+  .bn-chain-k { grid-area: k; }
+  .bn-chain-t { grid-area: t; }
+  .bn-chain-orbit { grid-area: orbit; align-self: center; margin-block: 0; }
+  .bn-chain-steps { grid-area: steps; align-self: start; align-content: flex-start; margin-top: 0; }
+  .bn-chain-end { grid-area: end; align-self: end; }
+  .bn-chain-go { grid-area: go; align-self: end; }
+}
+@media (max-width: 860px) {
+  .bn-cards > .bn-card--chain { grid-column: 1 / -1; }
+  .bn-chain { display: grid; grid-template-columns: minmax(0, 1fr) auto; grid-template-areas: "k orbit" "t orbit" "steps orbit" "end orbit" "go go"; align-content: start; column-gap: 16px; }
+  .bn-chain-k { grid-area: k; }
+  .bn-chain-t { grid-area: t; }
+  .bn-chain-orbit { grid-area: orbit; align-self: center; margin-block: 0; }
+  .bn-chain-steps { grid-area: steps; margin-top: 4px; }
+  .bn-chain-end { grid-area: end; align-self: end; }
+  .bn-chain-go { grid-area: go; }
+}
+
 /* ---------- 반응형 ---------- */
 @media (max-width: 1180px) {
   .bn-legend { grid-template-columns: minmax(0, .95fr) minmax(0, 1.3fr) minmax(0, 1fr); } /* 지주회사 칸이 좁아 DOOGOFOOD가 혼자 떨어지지 않도록 */
@@ -681,8 +707,7 @@ main .note { color: var(--muted); }
   .bn-lg-node + .bn-lg-node { padding-left: 28px; }
   .bn-lg-key { width: 44px; height: 44px; border-radius: 13px; font-size: 1.4rem; }
 
-  .bn-cards { grid-template-columns: repeat(3, minmax(0, 1fr)); }
-  .bn-card--chain { grid-column: span 2; }
+  .bn-cards { grid-template-columns: repeat(3, minmax(0, 1fr)); } /* 8장 + 한 그룹 타일 1칸 = 세 줄 */
 }
 @media (max-width: 1024px) {
   .bn-hero-grid { grid-template-columns: 1fr; }
@@ -701,7 +726,6 @@ main .note { color: var(--muted); }
 @media (max-width: 860px) {
   .bn-pt-wrap { grid-template-columns: 1fr; }
   .bn-cards { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .bn-card--chain { grid-column: auto; }
 }
 @media (max-width: 900px) {
   /* 범례: 세로로 쌓고 화살표는 아래를 향하게 */

@@ -1,22 +1,22 @@
 #!/usr/bin/env node
 /* =========================================================
    DOOGO GROUP — 사업영역 페이지 생성기
-   business.html(사업영역 목록) + business-{slug}.html(7개 사업 상세)를 한 번에 만듭니다.
+   business.html(사업영역 목록) + business-{slug}.html(8개 사업 상세)를 한 번에 만듭니다.
 
    사용법 (doogo-group 폴더에서):
      node tools/build-business.mjs
-     node tools/sync-partials.mjs business.html business-campus.html business-bio.html business-commerce.html \
+     node tools/sync-partials.mjs business.html business-campus.html business-platform.html business-bio.html business-commerce.html \
        business-media.html business-ad.html business-food.html business-space.html
 
    - 생성된 HTML 파일이 최종 결과물입니다. 문구를 고칠 때는 이 파일의 BIZ 데이터를 고친 뒤 다시 실행하세요.
      (HTML을 직접 고쳐도 되지만, 그 뒤에 이 스크립트를 다시 실행하면 덮어써집니다.)
    - 헤더/푸터는 partials/ 내용을 그대로 넣습니다(sync-partials.mjs와 같은 결과).
-   - 그룹 구성(3차 확정): 지주회사 DOOGO HOLDINGS가 교육(DOOGO CLASS)과 유통(DOOGOFOOD)을 직접 운영하고,
+   - 그룹 구성(3차 확정 · 2026-12 플랫폼 추가): 지주회사 DOOGO HOLDINGS가 교육(DOOGO CLASS) · 플랫폼(셈 CFO · SEM CFO) · 유통(DOOGOFOOD)을 운영하고,
      그룹사 5곳(DOOGO SPACE 공간 & 라이프스타일 · DOOGO MEDIA 미디어 & 콘텐츠 · DOOGO MAKERS 브랜드 커머스 · DOOGO AD 마케팅 · DOOGOBIO NZ 뉴질랜드 건강식품 제조)이
      나머지 사업을 맡습니다. 사업별 운영 회사·리더는 BIZ[].corp (화면의 회사·브랜드 이름은 모두 영문 표기)
      리더 직함은 corp.title — 없으면 기본 직함 '대표이사' (함께 이끄는 사람 corp.also 는 also.title)
      (title이 없으면 기본 직함 · 화면의 직함은 모두 ttl(corp)로 씁니다)
-   - 사업 분야 이름(6차 확정): 교육업 · 제조업 · 브랜드 커머스 · 미디어 & 콘텐츠 · 마케팅 · 유통 · 공간 & 라이프스타일 (BIZ[].area — HTML 문구라 &는 &amp;로 씀)
+   - 사업 분야 이름(6차 확정 · 2026-12 플랫폼 추가): 교육업 · 플랫폼 · 제조업 · 브랜드 커머스 · 미디어 & 콘텐츠 · 마케팅 · 유통 · 공간 & 라이프스타일 (BIZ[].area — HTML 문구라 &는 &amp;로 씀)
      그룹사 분야 라벨(corp.field)이 사업 분야 이름과 같으면 운영 회사 칩에서 분야를 다시 쓰지 않습니다(corpChip).
    - 사진: assets/img/photo/{name}.webp — PHOTO 표의 크기·alt와 함께 사용
      BIZ[].hero {f 사진 이름, fx/fy 데스크톱 초점, mx 모바일 가로 초점} — 상세 첫 화면 + business.html 첫 화면 슬라이드
@@ -42,6 +42,7 @@ const root = join(dirname(fileURLToPath(import.meta.url)), '..');
 // 그룹사·직접 운영 사업의 실제 사이트 (사용자가 준 주소 그대로 · 모두 새 창)
 const CLASS_URL = 'https://www.doogoclass.com'; // DOOGO CLASS (교육)
 const FOOD_URL = 'https://www.doogofood.com';   // DOOGOFOOD (유통 · 식품 도매 플랫폼)
+const SEM_URL = 'https://www.semcfo.com/';     // 셈 CFO (플랫폼 · AI 재무 관리 · DOOGO HOLDINGS 운영)
 // DOOGO MAKERS(브랜드 커머스)가 키우는 자사몰 브랜드 두 곳 (14차 — doogofood.com 은 이제 DOOGOFOOD 에만 씀)
 const ONEDAY_URL = 'https://www.onedaycore.com/'; // ONEDAYCORE 원데이코어 · 캐나다 건강식품
 const MAURINZ_URL = 'https://maurinz.co.kr/';      // MAURINZ 마우리엔젯 · 뉴질랜드 건강식품
@@ -62,7 +63,7 @@ const NEWWIN = '<span class="sr-only">(새 창)</span>';
 // '준비 중' 작은 표시 (DOOGO SPACE F&B 사업부처럼 아직 열지 않은 서비스 — 지어내지 않고 정직하게 표시)
 const SOON = '<span class="soon-tag">준비 중</span>';
 // 브랜드명·'&'로 묶인 사업 분야 이름이 줄바꿈으로 갈라지지 않게 (화면 문구에만 사용 — 속성값에는 쓰지 말 것)
-const nw = (t) => t.replace(/DOOGO (?:HOLDINGS|CLASS|SPACE|MEDIA|MAKERS|CONNECT|AD)|DOOGOFOOD|DOOGOBIO(?: NZ)?|ONEDAYCORE|MAURINZ|REVIEW HUB|NORA STAY|두고커넥트|미디어 &amp; 콘텐츠|공간 &amp; 라이프스타일/g, (m) => `<span class="nowrap">${m}</span>`);
+const nw = (t) => t.replace(/DOOGO (?:HOLDINGS|CLASS|SPACE|MEDIA|MAKERS|CONNECT|AD)|DOOGOFOOD|DOOGOBIO(?: NZ)?|ONEDAYCORE|MAURINZ|REVIEW HUB|NORA STAY|SEM CFO|셈 CFO|두고커넥트|미디어 &amp; 콘텐츠|공간 &amp; 라이프스타일/g, (m) => `<span class="nowrap">${m}</span>`);
 // 마지막 낱말 + 아이콘을 한 덩어리로 (줄이 넘어갈 때 화살표만 다음 줄에 혼자 남지 않게)
 const glue = (t, icon) => { const k = t.lastIndexOf(' '); return k < 0 ? `<span class="nowrap">${t}${icon}</span>` : `${t.slice(0, k + 1)}<span class="nowrap">${t.slice(k + 1)}${icon}</span>`; };
 const DOWN = ico('i-arrow', 'ico ico-arrow ico-down');
@@ -96,7 +97,7 @@ const PEOPLE = 'assets/img/people';
 // 리더 직함: corp.title(총괄이사 등) · 없으면 '대표이사'
 const ttl = (c) => c.title || '대표이사';
 const peopleSrcset = (name) => `${PEOPLE}/${name}-600.webp 600w, ${PEOPLE}/${name}.webp 900w`;
-// 지주회사가 직접 운영하는 사업(교육·유통)의 운영 회사
+// 지주회사가 운영하는 사업(교육·플랫폼·유통)의 운영 회사
 const HOLD = { en: 'DOOGO HOLDINGS', type: '지주회사', direct: true, role: '교육 · 그룹 경영 · 투자 및 성장 지원', field: '교육 · 그룹 경영 · 투자 및 성장 지원', ceo: '문원오', photo: 'leader-moon-wonoh', anchor: 'ceo', title: '총괄 대표이사 겸 의장' }; // 직함 (2026-11-17 대표님 요청: 대표이사 → 총괄 대표이사 겸 의장)
 
 /* ---------- 이미지 ---------- */
@@ -125,6 +126,8 @@ const PHOTO = {
   ad: { w: 1280, h: 954, alt: '회의실 대형 화면의 광고 성과 그래프를 보며 마케팅 회의를 하는 모습' },
   food: { w: 1280, h: 951, alt: '선과장에서 작업자들이 컨베이어 위 사과를 선별하는 모습' },
   cowork: { w: 1280, h: 951, alt: '식물이 놓인 밝은 공유오피스에서 사람들이 일하는 모습' },
+  platform: { w: 1168, h: 880, alt: '밝은 사무실에서 대표와 직원이 노트북의 재무 대시보드와 휴대폰 화면을 함께 확인하는 모습' },
+  'platform-owner': { w: 1168, h: 880, alt: '사무실 책상에서 대표가 휴대폰과 노트북에 띄운 회사 재무 화면을 확인하는 모습' },
 };
 const RENDER = {
   bio: { w: 674, h: 755, alt: 'DOOGOBIO를 표현한 앰버 캡슐 병과 설산 3D 이미지' },
@@ -132,6 +135,7 @@ const RENDER = {
   media: { w: 671, h: 755, alt: 'DOOGO MEDIA를 표현한 방송 카메라와 재생 말풍선 3D 이미지' },
   ad: { w: 671, h: 755, alt: 'DOOGO AD를 표현한 상승 막대그래프와 확성기 3D 이미지' },
   market: { w: 674, h: 755, alt: 'DOOGOFOOD를 표현한 과일·채소 나무상자와 트럭 3D 이미지' },
+  platform: { w: 674, h: 755, alt: 'SEM CFO를 표현한 장부와 상승 그래프 태블릿, 대화 말풍선, 동전 3D 이미지' },
 };
 const photo = (name, extra = {}) => ({ kind: 'photo', src: `assets/img/photo/${name}.webp`, ...PHOTO[name], ...extra });
 const render = (name, extra = {}) => ({ kind: 'render', src: `assets/img/3d/${name}.webp`, ...RENDER[name], ...extra });
@@ -168,10 +172,12 @@ const SVC_ICONS = {
   's-flag': '<path d="M5 21V4M5 4h11l-2 4 2 4H5"/>',
   's-cup': '<path d="M4 9h13v5a5 5 0 0 1-5 5H9a5 5 0 0 1-5-5V9Z"/><path d="M17 10.5h1.5a2.5 2.5 0 0 1 0 5H17"/><path d="M8 3.5c-.6.8-.6 1.7 0 2.5M12 3.5c-.6.8-.6 1.7 0 2.5"/><path d="M3 21h15"/>',
   's-chat': '<path d="M4 5h16v11H9l-5 4V5Z"/><path d="M8 9.5h8M8 12.5h5"/>',
+  's-calendar': '<rect x="3.5" y="5" width="17" height="15" rx="2"/><path d="M3.5 9.5h17M8 3v4M16 3v4M7.5 13h2M11 13h2M14.5 13h2M7.5 16.5h2M11 16.5h2"/>',
+  's-coins': '<ellipse cx="9" cy="6.5" rx="5.5" ry="2.5"/><path d="M3.5 6.5v4c0 1.4 2.5 2.5 5.5 2.5s5.5-1.1 5.5-2.5v-4"/><path d="M3.5 10.5v4c0 1.4 2.5 2.5 5.5 2.5 1 0 1.9-.1 2.7-.3"/><circle cx="16.5" cy="16" r="4"/><path d="M16.5 14.2v3.6"/>',
 };
 const SPRITE = `<svg class="sr-only" aria-hidden="true" focusable="false">\n${Object.entries(SVC_ICONS).map(([id, d]) => `    <symbol id="${id}" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">${d}</g></symbol>`).join('\n')}\n  </svg>`;
 
-/* ---------- 7개 사업 데이터 (순서 고정: 교육이 첫 번째) ---------- */
+/* ---------- 8개 사업 데이터 (순서 고정: 교육이 첫 번째, 플랫폼이 두 번째 · 2026-12) ---------- */
 const BIZ = [
   {
     slug: 'campus', num: '01', area: '교육업', en: 'DOOGO CLASS', chain: 'Education', icon: 'i-campus',
@@ -201,7 +207,37 @@ const BIZ = [
     relNav: '강사·과정',
   },
   {
-    slug: 'bio', num: '02', area: '제조업', en: 'DOOGOBIO', chain: 'Product', icon: 'i-bio',
+    // 2026-12 추가: 플랫폼 사업 — 지주회사 DOOGO HOLDINGS 운영 · 대표 플랫폼 셈 CFO(semcfo.com · AI 재무 관리)
+    //  문구는 semcfo.com 첫 화면·핵심 기능·이용 4단계 안내 기준 (가격·체험 기간처럼 바뀔 수 있는 숫자는 쓰지 않음)
+    slug: 'platform', num: '02', area: '플랫폼', en: 'SEM CFO', chain: 'Platform', icon: 'i-platform',
+    corp: HOLD,
+    defLabel: 'AI 재무 관리', def: '대표가 회사의 돈 흐름을 한눈에 보도록, AI 재무 관리 플랫폼을 만들고 운영합니다.',
+    role: '1인 대표·소규모 법인을 위한 AI CFO 플랫폼으로, 회사의 손익과 고정비를 한눈에 보여 줍니다.',
+    services: ['AI 재무 관리 ‘셈 CFO’', '월별 손익 자동 정리', '세금 일정 안내', '비용 절감 제안'],
+    targets: ['1인 대표·소규모 법인', 'E커머스·온라인 셀러', '여러 사업장을 함께 운영하는 대표'],
+    ask: '플랫폼 문의하기',
+    band: '{en}로 회사의 숫자를 한눈에 보세요.',
+    cta: { label: '셈 CFO 바로가기', ext: SEM_URL },
+    web: web({ name: 'SEM CFO', kind: 'AI 재무 관리 플랫폼', host: 'semcfo.com', url: SEM_URL, shot: 'semcfo', close: '셈 CFO 바로가기',
+      note: '사이트 첫 화면 · 2026년 12월 기준',
+      desc: '1인 대표·소규모 법인을 위한 AI CFO ‘셈이’가 장부 숫자로 손익과 고정비, 세금 일정을 정리해 주는 재무 관리 플랫폼 ‘셈’입니다.' }),
+    narration: '숫자를 읽으면, 다음 결정이 보입니다.',
+    hero: { f: 'platform', fx: '50%', fy: '40%', mx: '60%' },
+    gallery: [photo('platform-owner', { label: '회사 숫자 확인', pos: '42% 50%' }), render('platform', { label: 'SEM CFO' })],
+    facts: [['대표 서비스', 'AI CFO 재무 관리 · 월별 손익 정리'], ['사이트', SITE(SEM_URL)]],
+    svcHead: '셈 CFO가 하는 일',
+    svcLead: '손익과 고정비, 세금 일정까지. 대표가 알아야 할 회사의 돈 흐름을 한 화면에 정리합니다.',
+    detail: [
+      { icon: 's-chart', name: '월별 손익 자동 정리', desc: '수익과 비용을 모아 월별 손익계산서를 자동으로 만들고, 이번 달 순이익을 한눈에 보여 줍니다.' },
+      { icon: 's-chat', name: 'AI CFO ‘셈이’', desc: '“이번 달 얼마 남아요?”처럼 물으면 내 장부 숫자로 진단과 이유, 실행안을 차례로 답합니다.' },
+      { icon: 's-calendar', name: '세금 일정 안내', desc: '부가세 등 사업자 유형에 맞는 세금 신고 일정과 예상 세액을 캘린더와 대시보드에 미리 보여 줍니다.' },
+      { icon: 's-coins', name: '비용 절감 제안', desc: '구독·인건비·임대료 같은 고정비를 자동으로 분류하고, 줄일 수 있는 지출과 금액을 알려 줍니다.' },
+    ],
+    sceneLead: '대표가 회사의 숫자를 확인하고 다음 결정을 준비하는 장면입니다.',
+    relNav: '이용 흐름',
+  },
+  {
+    slug: 'bio', num: '03', area: '제조업', en: 'DOOGOBIO', chain: 'Product', icon: 'i-bio',
     corp: { en: 'DOOGOBIO NZ', field: '뉴질랜드 건강식품 제조', place: '해외법인', ceo: '백영호', key: 'bio', photo: 'leader-baek-youngho' },
     scope: '제품 개발 · 소량 제조 · 패키지·인쇄',
     defLabel: '건강식품 제조', def: '뉴질랜드 건강식품 소량 제조 및 인쇄까지, 좋은 제품을 만듭니다.',
@@ -234,7 +270,7 @@ const BIZ = [
     relNav: '두고커넥트',
   },
   {
-    slug: 'commerce', num: '03', area: '브랜드 커머스', en: 'DOOGO MAKERS', chain: 'Brand', icon: 'i-commerce',
+    slug: 'commerce', num: '04', area: '브랜드 커머스', en: 'DOOGO MAKERS', chain: 'Brand', icon: 'i-commerce',
     corp: { en: 'DOOGO MAKERS', field: '브랜드 커머스', leadField: '브랜드 메이커스', ceo: '최재인', key: 'makers', photo: 'leader-choi-jaein' }, // leadField: 담당자 카드의 분야 줄만 따로
     scope: '세일즈·영업 · 브랜드 기획 · 상품 운영 · EXIT 전략',
     defLabel: '브랜드 기획 · 운영', def: '브랜드를 만들고 성장시키며, EXIT까지 연결합니다.',
@@ -266,7 +302,7 @@ const BIZ = [
     relNav: '성장 단계',
   },
   {
-    slug: 'media', num: '04', area: '미디어 &amp; 콘텐츠', en: 'DOOGO MEDIA', chain: 'Owned Media', icon: 'i-media',
+    slug: 'media', num: '05', area: '미디어 &amp; 콘텐츠', en: 'DOOGO MEDIA', chain: 'Owned Media', icon: 'i-media',
     corp: { en: 'DOOGO MEDIA', field: '미디어 &amp; 콘텐츠', ceo: '김윤정', key: 'media', photo: 'leader-kim-yunjung',
       also: { ceo: '박영균', title: '총괄이사', key: 'media-park', photo: 'leader-park-younggyun-2', anchor: 'leader-media-park' } },
     // 8차: DOOGO MEDIA = 온드미디어(브랜드가 직접 소유·운영하는 채널) 전문 — 분야 이름은 '미디어 & 콘텐츠' 그대로, 설명 문구만 온드미디어로
@@ -301,7 +337,7 @@ const BIZ = [
     relNav: '온드미디어',
   },
   {
-    slug: 'ad', num: '05', area: '마케팅', en: 'DOOGO AD', chain: 'Marketing', icon: 'i-ad',
+    slug: 'ad', num: '06', area: '마케팅', en: 'DOOGO AD', chain: 'Marketing', icon: 'i-ad',
     corp: { en: 'DOOGO AD', field: '온·오프라인 마케팅', ceo: '김신용', key: 'ad', photo: 'leader-kim-sinyong',
       also: { ceo: '이현찬', title: '총괄이사', key: 'ad-lee', photo: 'leader-lee-hyunchan', anchor: 'leader-ad-lee' } },
     scope: '네이버·쿠팡 광고 운영 · 소재 기획 · 성과 분석',
@@ -334,7 +370,7 @@ const BIZ = [
     relNav: '운영 채널',
   },
   {
-    slug: 'food', num: '06', area: '유통', en: 'DOOGOFOOD', chain: 'Sales', icon: 'i-food',
+    slug: 'food', num: '07', area: '유통', en: 'DOOGOFOOD', chain: 'Sales', icon: 'i-food',
     corp: HOLD, // DOOGO HOLDINGS 직접 운영 · 담당 총괄 대표이사 겸 의장 문원오
     defLabel: '식품 유통', def: '대한민국 농수산물과 건강식품을 연결하여 좋은 먹거리를 전합니다.',
     role: '농수산물과 가공식품, 건강식품의 공급사와 판매자를 연결합니다.',
@@ -360,7 +396,7 @@ const BIZ = [
     relNav: '도매 플랫폼',
   },
   {
-    slug: 'space', num: '07', area: '공간 &amp; 라이프스타일', en: 'DOOGO SPACE', chain: 'Space', icon: 'i-space',
+    slug: 'space', num: '08', area: '공간 &amp; 라이프스타일', en: 'DOOGO SPACE', chain: 'Space', icon: 'i-space',
     corp: { en: 'DOOGO SPACE', field: '공간 &amp; 라이프스타일', ceo: '문성오', key: 'space', photo: 'leader-moon-sungoh' },
     scope: '공유오피스 · 비상주오피스 · 미팅룸 · 교육장 · NORA STAY',
     defLabel: 'OFFICE · STAY · F&amp;B', def: '공유오피스·비상주오피스·미팅룸·교육장과 NORA STAY 숙박, 그리고 준비 중인 F&amp;B까지, 일하고 머물고 즐기는 모든 순간을 하나의 공간 안에서 연결합니다.',
@@ -405,6 +441,10 @@ const BIZ = [
 ];
 
 /* ---------- 공통 조각 ---------- */
+// 사업 수 (화면의 '02 / 08' · '여덟 개 사업' 같은 표기에 씀)
+const TOTAL = String(BIZ.length).padStart(2, '0');
+const KO_N = ['', '한', '두', '세', '네', '다섯', '여섯', '일곱', '여덟', '아홉', '열'][BIZ.length];
+
 const parts = {
   header: readFileSync(join(root, 'partials/header.html'), 'utf8').trim(),
   footer: readFileSync(join(root, 'partials/footer.html'), 'utf8').trim(),
@@ -471,7 +511,7 @@ ${parts.footer}
    - business.html: PICK_BAND — '맞는 창구로 연결' 컨시어지 (22차 · .cbx--pick.cbx--qc — 3단계 안내 + 사업 메뉴 + 고른 창구 카드의 큰 버튼 하나)
      모양은 pages/business.css '22차', 동작은 pages/business.js '8)' (cta-variants.css 의 옛 .cbx-tile 타일은 이제 쓰지 않음)
    - business-{slug}.html: bizBand(b) — 그 사업의 문구(BIZ[].band) + 대표 버튼(BIZ[].cta) + 현장 사진 분할 (잉크 네이비 · .cbx--biz) */
-// 22차 · 마무리 배너 '맞는 창구로 연결' 컨시어지 — 8번째 창구(그룹 제휴)의 카드 문구 (사업 7개는 BIZ 데이터를 그대로 씀)
+// 22차 · 마무리 배너 '맞는 창구로 연결' 컨시어지 — 마지막 창구(그룹 제휴)의 카드 문구 (사업 8개는 BIZ 데이터를 그대로 씀)
 const QC_PARTNER = {
   slug: 'partner', num: '+', area: '그룹 제휴', en: 'DOOGO HOLDINGS', icon: 'i-partner', corp: { en: 'DOOGO HOLDINGS' },
   def: '여러 사업이 함께하는 제휴·투자·협업 문의는 지주회사 DOOGO HOLDINGS가 직접 받습니다.',
@@ -502,7 +542,7 @@ const qcPanel = (b, i) => {
               <div class="qc-p-in">
                 <div class="qc-p-top">
                   <span class="qc-p-badge" aria-hidden="true">${ico(b.icon, '')}</span>
-                  <p class="qc-p-meta"><span class="qc-p-kicker en">${isP ? 'Group Partnership' : `Business ${b.num} / 07`}</span><span class="qc-p-corp"><span>${isP ? '창구' : '운영'}</span><b class="en">${b.corp.en}</b></span></p>
+                  <p class="qc-p-meta"><span class="qc-p-kicker en">${isP ? 'Group Partnership' : `Business ${b.num} / ${TOTAL}`}</span><span class="qc-p-corp"><span>${isP ? '창구' : '운영'}</span><b class="en">${b.corp.en}</b></span></p>
                 </div>
                 <h3 class="qc-p-title"><span class="qc-p-area">${nw(b.area)}</span><span class="qc-p-brand en">${b.en}</span></h3>
                 <p class="qc-p-def">${nw(b.def)}</p>
@@ -570,7 +610,7 @@ function bizBand(b) {
     <div class="cbx-biz-word en" aria-hidden="true">${b.en}</div>
     <div class="container cbx-biz-grid">
       <div class="cbx-biz-copy">
-        <p class="cbx-biz-kicker" data-reveal="fade"><span class="cbx-biz-ico" aria-hidden="true">${ico(b.icon, '')}</span><span class="en">Business ${b.num} / 07</span><i aria-hidden="true"></i><span class="cbx-biz-area">${b.area}</span></p>
+        <p class="cbx-biz-kicker" data-reveal="fade"><span class="cbx-biz-ico" aria-hidden="true">${ico(b.icon, '')}</span><span class="en">Business ${b.num} / ${TOTAL}</span><i aria-hidden="true"></i><span class="cbx-biz-area">${b.area}</span></p>
         <h2 class="cbx-biz-title" id="biz-close-title" data-reveal style="--d:.08s">${title}</h2>
         <p class="cbx-biz-lead" data-reveal style="--d:.14s">${nw(b.def)}</p>
         <div class="cbx-actions" data-reveal style="--d:.2s">
@@ -599,7 +639,7 @@ const pauseIcons = `<svg class="ico ico-pause" aria-hidden="true"><use href="#i-
    1) business.html — 사업영역 목록
    ========================================================= */
 function buildList() {
-  // 7개 사업 바로가기 카드 (7차): 유리 카드 + 그 사업 사진(썸네일 · 마우스를 올리거나 지금 배경에 보이는 사업이면 나타남) ·
+  // 8개 사업 바로가기 카드 (7차): 유리 카드 + 그 사업 사진(썸네일 · 마우스를 올리거나 지금 배경에 보이는 사업이면 나타남) ·
   // 원형 아이콘 배지 · 번호 · 분야 이름 · 영문 브랜드 · 한 줄 설명(defLabel) · 아래로 내려가는 화살표.
   // 설명 위 가는 선 = 지금 배경 사진이 넘어가기까지 남은 시간(진행선 · business.css)
   const jump = BIZ.map((b, i) => `          <li><a class="bz-jump-item" href="#${b.slug}" data-key="${b.slug}">
@@ -609,7 +649,7 @@ function buildList() {
             <span class="bz-jump-foot"><span class="bz-jump-desc">${b.defLabel}</span><span class="bz-jump-go" aria-hidden="true"><span>${ico('i-arrow', '')}${ico('i-arrow', '')}</span></span></span>
           </a></li>`).join('\n');
 
-  // 사업 구조 (23차 · 가치사슬 3D 계단 대체): 지주회사 DOOGO HOLDINGS 기초판 위에 일곱 개 사업 블록이 엇갈려 쌓인 구조물
+  // 사업 구조 (23차 · 가치사슬 3D 계단 대체): 지주회사 DOOGO HOLDINGS 기초판 위에 여덟 개 사업 블록이 엇갈려 쌓인 구조물
   //  블록 하나(a.bz-st-block) = 그 사업 상세 페이지 링크. 블록 안: 번호 · 아이콘 · 분야 이름 · 영문 브랜드 · 운영 회사 ↗
   //  윗면 · 옆면 · 앞면 · 지나가는 빛 · 이음새 빛은 .bz-st-geo 안의 <i> 면(aria-hidden) — 모양·배치는 business.css '사업 구조'
   //  is-hold = 지주회사 DOOGO HOLDINGS가 운영하는 사업(교육 · 유통) → 기초판과 같은 흰 재질 · 나머지 다섯 = 그룹사(블루)
@@ -624,7 +664,7 @@ function buildList() {
   const groupN = new Set(BIZ.filter(b => !b.corp.direct).map(b => b.corp.en)).size; // 그룹사 수 (5)
   const fact = (k, n, key) => `<div class="bz-st-fact"><dt>${k}</dt><dd><span class="bz-st-fig en" data-st-fig="${key}" data-to="${n}">${n}</span></dd></div>`;
 
-  // 7개 사업 탭 (14차): 위 탭 줄(role=tablist · 휴대폰은 가로로 넘기며 고른 탭을 가운데로) + 고른 사업 하나의 소개 화면(role=tabpanel)
+  // 8개 사업 탭 (14차): 위 탭 줄(role=tablist · 휴대폰은 가로로 넘기며 고른 탭을 가운데로) + 고른 사업 하나의 소개 화면(role=tabpanel)
   //  탭 = #slug 링크(스크립트가 없어도 그 사업으로 이동) · 소개 화면 id = slug (business.html#bio 처럼 들어와도 그 탭이 열림 · business.js)
   //  첫 탭만 is-on — 나머지는 .js 일 때 숨김(business.css), 스크립트가 고르면 hidden 으로 바꿔 씀
   const tabs = BIZ.map((b, i) => `          <a class="bz-tab${i === 0 ? ' is-on' : ''}" href="#${b.slug}" id="tab-${b.slug}" role="tab" aria-controls="${b.slug}" aria-selected="${i === 0}"${i === 0 ? '' : ' tabindex="-1"'} style="--i:${i}"><span class="bz-tab-ico">${ico(b.icon, '')}</span><span class="bz-tab-n en">${b.num}</span><span class="bz-tab-t">${b.area}</span></a>`).join('\n');
@@ -682,7 +722,7 @@ ${b.services.map(s => `                <li>${CHECK}<span>${nw(s)}</span></li>`).
         </article>`;
   }).join('\n');
 
-  // 첫 화면 배경: 7개 사업 사진이 차례로 크로스페이드(+느린 줌). 첫 장만 바로 불러오고,
+  // 첫 화면 배경: 8개 사업 사진이 차례로 크로스페이드(+느린 줌). 첫 장만 바로 불러오고,
   // 나머지는 <template> 안에 두어(불러오지 않음) business.js가 넘기기 직전에 하나씩 꺼내 씁니다.
   const slide = (b, i) => {
     const ph = PHOTO[b.hero.f];
@@ -705,10 +745,10 @@ ${slides}
       <nav aria-label="현재 위치"><ol class="breadcrumb"><li><a href="/">홈</a></li><li aria-current="page">사업영역</li></ol></nav>
       <span class="eyebrow" data-reveal="fade">Our Business</span>
       <h1 class="display bz-hero-title" id="bz-title" data-lines><span class="line"><span>배우고, 만들고,</span></span><span class="line"><span class="accent">키우고.</span></span></h1>
-      <p class="lead bz-hero-lead" data-reveal style="--d:.25s">제품을 만드는 일부터 사람을 키우는 일까지.<br class="hide-mobile"> 지주회사 <span class="nowrap en">DOOGO HOLDINGS</span>와 다섯 그룹사가<br class="hide-mobile"> 일곱 개 사업으로 성장의 다음 단계를 함께 만듭니다.</p>
+      <p class="lead bz-hero-lead" data-reveal style="--d:.25s">제품을 만드는 일부터 사람을 키우는 일까지.<br class="hide-mobile"> 지주회사 <span class="nowrap en">DOOGO HOLDINGS</span>와 다섯 그룹사가<br class="hide-mobile"> ${KO_N} 개 사업으로 성장의 다음 단계를 함께 만듭니다.</p>
       <div class="bz-hero-foot" data-reveal style="--d:.35s">
         <div class="bz-jump-head">
-          <p class="bz-jump-label"><span class="bz-org"><span class="bz-org-hold en">DOOGO HOLDINGS</span><span class="bz-org-arrow" aria-hidden="true">${ico('i-arrow', '')}</span><span>7개 사업영역 바로가기</span></span></p>
+          <p class="bz-jump-label"><span class="bz-org"><span class="bz-org-hold en">DOOGO HOLDINGS</span><span class="bz-org-arrow" aria-hidden="true">${ico('i-arrow', '')}</span><span>${BIZ.length}개 사업영역 바로가기</span></span></p>
           <a class="bz-org-link" href="about.html#structure">그룹 구조 보기 ${ico('i-arrow', '')}</a>
           <button class="bz-vtoggle" type="button" aria-pressed="false" aria-label="배경 사진 자동 넘김 정지" hidden>${pauseIcons}</button>
         </div>
@@ -719,7 +759,7 @@ ${jump}
     </div>
   </section>
 
-  <!-- 2. 사업 구조: 지주회사 기초판 위 일곱 개 사업 블록 (블록마다 그 사업 상세로) -->
+  <!-- 2. 사업 구조: 지주회사 기초판 위 여덟 개 사업 블록 (블록마다 그 사업 상세로) -->
   <section class="bz-chain" aria-labelledby="chain-title">
     <div class="container">
       <div class="bz-st" data-structure>
@@ -727,8 +767,8 @@ ${jump}
         <div class="bz-st-head">
           <div class="bz-st-copy">
             <span class="eyebrow">Business Structure</span>
-            <h2 class="bz-st-title" id="chain-title" data-lines><span class="line"><span>일곱 개 사업,</span></span><span class="line"><span>하나의 단단한 구조</span></span></h2>
-            <p class="bz-st-lead" data-reveal style="--d:.15s">지주회사 <span class="nowrap en">DOOGO HOLDINGS</span>가 경영 · 투자 · <span class="nowrap">성장 지원으로</span> 받치고,<br class="hide-mobile"> 다섯 그룹사와 함께 일곱 개 사업을 체계적으로 운영합니다.</p>
+            <h2 class="bz-st-title" id="chain-title" data-lines><span class="line"><span>${KO_N} 개 사업,</span></span><span class="line"><span>하나의 단단한 구조</span></span></h2>
+            <p class="bz-st-lead" data-reveal style="--d:.15s">지주회사 <span class="nowrap en">DOOGO HOLDINGS</span>가 경영 · 투자 · <span class="nowrap">성장 지원으로</span> 받치고,<br class="hide-mobile"> 다섯 그룹사와 함께 ${KO_N} 개 사업을 체계적으로 운영합니다.</p>
           </div>
           <dl class="bz-st-facts" data-reveal style="--d:.25s">
             ${fact('지주회사', 1, 'hold')}
@@ -737,8 +777,8 @@ ${jump}
           </dl>
         </div>
         <div class="bz-st-stage">
-          <p class="bz-st-dim en" aria-hidden="true"><i></i><span>7 Businesses · One Structure</span><i></i></p>
-          <ol class="bz-st-blocks" aria-label="DOOGO HOLDINGS 그룹의 일곱 개 사업과 운영 회사">
+          <p class="bz-st-dim en" aria-hidden="true"><i></i><span>${BIZ.length} Businesses · One Structure</span><i></i></p>
+          <ol class="bz-st-blocks" aria-label="DOOGO HOLDINGS 그룹의 ${KO_N} 개 사업과 운영 회사">
 ${blocks}
           </ol>
           <div class="bz-st-base">
@@ -756,12 +796,12 @@ ${blocks}
     </div>
   </section>
 
-  <!-- 3. 7개 사업: 탭 줄 + 고른 사업 하나의 소개 화면 -->
+  <!-- 3. 8개 사업: 탭 줄 + 고른 사업 하나의 소개 화면 -->
   <section class="section bz-list" id="businesses" aria-labelledby="list-title">
     <div class="container">
       <div class="bz-list-head">
         <div>
-          <span class="eyebrow" data-reveal="fade">7 Businesses</span>
+          <span class="eyebrow" data-reveal="fade">${BIZ.length} Businesses</span>
           <h2 class="h2" id="list-title" data-lines style="margin-top:20px"><span class="line"><span>필요한 사업을 찾아보세요</span></span></h2>
         </div>
         <p class="bz-list-lead" data-reveal style="--d:.15s">사업을 고르면 운영 회사와 주요 서비스를 바로 볼 수 있습니다. ‘자세히 보기’에서 사업별 상세 페이지로 이어집니다.</p>
@@ -772,7 +812,7 @@ ${blocks}
       <div class="container">
         <div class="bz-tabrow">
           ${stepBtn(-1)}
-          <div class="bz-tabs" role="tablist" aria-label="7개 사업">
+          <div class="bz-tabs" role="tablist" aria-label="${BIZ.length}개 사업">
             <span class="bz-tab-ink" aria-hidden="true"></span>
 ${tabs}
           </div>
@@ -797,7 +837,7 @@ ${PICK_BAND}`;
 
   return shell({
     title: '사업영역',
-    desc: '배우고, 만들고, 키우고. 지주회사 DOOGO HOLDINGS와 다섯 그룹사가 운영하는 교육업 · 제조업 · 브랜드 커머스 · 미디어 &amp; 콘텐츠 · 마케팅 · 유통 · 공간 &amp; 라이프스타일, 7개 사업영역을 한 번에 소개합니다.',
+    desc: '배우고, 만들고, 키우고. 지주회사 DOOGO HOLDINGS와 다섯 그룹사가 운영하는 교육업 · 플랫폼 · 제조업 · 브랜드 커머스 · 미디어 &amp; 콘텐츠 · 마케팅 · 유통 · 공간 &amp; 라이프스타일, 8개 사업영역을 한 번에 소개합니다.',
     css: 'business', js: 'business',
     bodyAttrs: 'data-page="business" data-header="overlay"',
     main,
@@ -843,6 +883,23 @@ ${people.map((p, i) => `        <li class="dt-person${p.photo ? ' has-photo' : '
       </ul>
       <p class="dt-rel-note" data-reveal>강사·과정 정보는 <span class="nowrap">DOOGO CLASS</span> 강사 소개 화면을 기준으로 정리했습니다. 세부 일정과 신청은 <span class="nowrap">DOOGO CLASS</span>에서 안내합니다.</p>`;
   },
+  platform: () => steps({
+    eyebrow: 'How It Works', h2: ['가입부터 첫 답까지,', '<span class="accent">셈 CFO</span> 4단계'],
+    // semcfo.com '이렇게 쓰여요' 4단계 기준
+    lead: '어려운 회계 용어 없이, 숫자만 넣으면 AI CFO ‘셈이’가 정리합니다. 지주회사 <span class="nowrap">DOOGO HOLDINGS</span>가 운영하는 <span class="nowrap">셈 CFO</span>(semcfo.com)에서 회사의 손익과 고정비, 세금 일정을 한 화면에서 확인할 수 있습니다.',
+    actions: `<a class="btn btn--white" href="${SEM_URL}" target="_blank" rel="noopener">셈 CFO 바로가기 ${ARROW_UR}${NEWWIN}</a><a class="btn btn--ghost" href="${ASK('platform')}">플랫폼 문의하기 ${ARROW}</a>`,
+    label: '셈 CFO 이용 4단계',
+    pre: `      <ul class="dt-channels" aria-label="셈 CFO가 맡는 일">
+        <li class="dt-channel" data-reveal><span class="dt-channel-en en">AI CFO</span><span class="dt-channel-ko">숫자를 해석하는 재무 파트너</span><p>데이터는 있어도 해석할 사람이 없던 자리를, 셈이가 장부 숫자로 진단하고 실행안까지 제안합니다.</p></li>
+        <li class="dt-channel" data-reveal style="--d:.08s"><span class="dt-channel-en en">MULTI BUSINESS</span><span class="dt-channel-ko">법인·사업장별 손익</span><p>여러 사업장을 함께 운영해도 사업장마다 이번 달과 올해의 손익을 나란히 비교해 봅니다.</p></li>
+      </ul>`,
+    items: [
+      { icon: 's-person', ko: '회사 등록', en: 'Sign up', desc: '가입하고 회사를 등록합니다. 법인·사업장은 따로 나누어 관리합니다.' },
+      { icon: 's-pen', ko: '고정비·매출 입력', en: 'Input', desc: '매달 나가는 구독·인건비·임대료는 한 번만 넣으면 달마다 알아서 잡힙니다.' },
+      { icon: 's-chart', ko: '손익 확인', en: 'Dashboard', desc: '월별 손익계산서와 세금 신고 일정, 잔고로 버틸 수 있는 기간을 한 화면에서 봅니다.' },
+      { icon: 's-chat', ko: '셈이에게 질문', en: 'Ask', desc: '궁금한 숫자를 물으면 내 장부 숫자로 진단, 이유, 실행안 순서로 답합니다.' },
+    ],
+  }),
   bio: () => steps({
     eyebrow: 'Manufacturing Support', h2: ['제조 상담·연결 서비스', '<span class="accent">‘두고커넥트’</span>'],
     // 14차: 두고커넥트 = DOOGOBIO가 운영하는 해외 건강식품 소량 OEM 플랫폼 doogoconnect.com (사이트 첫 화면 문구 기준)
@@ -1112,7 +1169,7 @@ ${c.direct ? `          <blockquote class="dt-leader-quote"><p>“제품과 브�
 `}          <div class="dt-leader-more">
             <dl class="dt-leader-dl">
 ${c.direct ? `              <div><dt>주요 이력</dt><dd><ul class="dt-career">${CEO_CAREER.map(t => `<li>${t}</li>`).join('')}</ul></dd></div>
-              <div><dt>운영 브랜드</dt><dd class="dt-dd-chips"><span class="dt-dd-chip${b.slug === 'campus' ? ' is-cur' : ''}"><span class="en">DOOGO CLASS</span>교육업</span><span class="dt-dd-chip${b.slug === 'food' ? ' is-cur' : ''}"><span class="en">DOOGOFOOD</span>유통</span><span class="dt-dd-chip"><span class="en">셈 CFO</span>AI 재무 관리</span></dd></div>
+              <div><dt>운영 브랜드</dt><dd class="dt-dd-chips"><span class="dt-dd-chip${b.slug === 'campus' ? ' is-cur' : ''}"><span class="en">DOOGO CLASS</span>교육업</span><span class="dt-dd-chip${b.slug === 'platform' ? ' is-cur' : ''}"><span class="en">셈 CFO</span>플랫폼</span><span class="dt-dd-chip${b.slug === 'food' ? ' is-cur' : ''}"><span class="en">DOOGOFOOD</span>유통</span></dd></div>
               <div><dt>강의</dt><dd><span class="en nowrap">DOOGO CLASS</span> ‘문대표’ · 뉴질랜드 건기식 브랜딩</dd></div>`
     : `${LEADER_CAREER[c.key] ? `              <div><dt>주요 이력</dt><dd><ul class="dt-career">${LEADER_CAREER[c.key].map(t => `<li>${t}</li>`).join('')}</ul></dd></div>
 ` : ''}              <div><dt>주요 서비스</dt><dd class="dt-dd-chips">${b.scope.split(' · ').map(x => `<span class="dt-dd-chip is-svc">${nw(x)}</span>`).join('')}</dd></div>`}
@@ -1152,7 +1209,7 @@ ${c.direct ? `              <div><dt>주요 이력</dt><dd><ul class="dt-career"
     <div class="dt-hero-glow" aria-hidden="true"></div>
     <div class="container">
       <nav aria-label="현재 위치"><ol class="breadcrumb"><li><a href="/">홈</a></li><li><a href="business.html">사업영역</a></li><li aria-current="page">${b.area}</li></ol></nav>
-      <span class="eyebrow" data-reveal="fade">Business ${b.num} / 07</span>
+      <span class="eyebrow" data-reveal="fade">Business ${b.num} / ${TOTAL}</span>
       <h1 class="display dt-title" id="dt-title" data-lines><span class="line"><span class="en">${b.en}</span></span></h1>
       <div class="dt-hero-grid">
         <div class="dt-hero-copy">

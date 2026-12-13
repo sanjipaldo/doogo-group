@@ -17,6 +17,7 @@
   /* ---------- 분야 정보 ---------- */
   var TYPES = {
     campus:   { label: '교육업 · DOOGO CLASS', topics: 'DOOGO HOLDINGS가 운영하는 교육 플랫폼의 실전 교육 과정, 강사·과정 소개, 온라인 클래스, 교육장 연계', ph: '관심 있는 과정이나 주제, 인원, 희망 일정 등을 적어 주세요.' },
+    platform: { label: '플랫폼 · SEM CFO', topics: 'DOOGO HOLDINGS가 운영하는 AI 재무 관리 플랫폼 ‘셈 CFO’ 이용·도입, 플랫폼 제휴와 협업', ph: '사업 형태(1인 대표·법인)와 사업장 수, 궁금한 점이나 원하는 협력 방식을 적어 주세요.' },
     bio:      { label: '제조업 · DOOGOBIO', topics: '뉴질랜드 건강식품 개발, 소량 제조, 패키지·인쇄, 제조 상담·연결 ‘두고커넥트’', ph: '만들고 싶은 제품, 예상 수량, 패키지·인쇄 필요 여부 등을 적어 주세요.',
                 xfer: true,
                 note: '아래 동의 영역에 <strong>[선택] 개인정보 국외 이전 동의</strong>가 추가되었습니다. 동의하시면 뉴질랜드 DOOGOBIO가 직접 회신하고, 동의하지 않아도 문의할 수 있으며 이 경우 DOOGO HOLDINGS가 직접 회신합니다. <a href="#f-xfer" data-jump-xfer>국외 이전 동의로 이동</a>' },

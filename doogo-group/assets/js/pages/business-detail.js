@@ -1,5 +1,5 @@
 /* =========================================================
-   DOOGO GROUP — business-detail.js (사업 상세 7개 공통)
+   DOOGO GROUP — business-detail.js (사업 상세 8개 공통)
    첫 화면 사진 프레임: 느린 줌(Ken Burns)은 화면에 보일 때만 · 패럴랙스 · 운영 사이트 창 기울기(스크롤) · 서브 내비 현재 위치 보정
    (그룹 영상 창·등장 모션·준비 중 링크는 site.js가 처리)
    움직임 정책(site.js): OS 설정과 관계없이 재생하고, '움직임 멈추기'(window.DOOGO.motionOff())일 때만 멈춥니다.

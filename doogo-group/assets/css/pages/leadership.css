@@ -85,7 +85,7 @@ main .note { color: var(--muted); }
 .ld-tree-root img { width: 32px; height: 32px; border-radius: 9px; }
 .ld-tree-root .en { font-size: 1.02rem; font-weight: 600; letter-spacing: .02em; white-space: nowrap; }
 .ld-tree-root small { display: inline-flex; align-items: center; height: 22px; padding: 0 9px; border-radius: 999px; background: var(--navy); color: #fff; font-size: .7rem; font-weight: 700; }
-/* 운영 브랜드(DOOGO CLASS · DOOGOFOOD): 뿌리 오른쪽으로 점선 가지 */
+/* 운영 브랜드(DOOGO CLASS · SEM CFO · DOOGOFOOD): 뿌리 오른쪽으로 점선 가지 */
 .ld-tree-direct { grid-column: 3; justify-self: start; position: relative; display: grid; grid-template-columns: auto auto; align-items: center; gap: 2px 14px; padding-left: 40px; }
 .ld-tree-direct::before { content: ""; position: absolute; left: 6px; top: 50%; width: 26px; border-top: 1.5px dashed var(--lc); transform-origin: left center; }
 .ld-tree-direct a { display: inline-flex; align-items: center; gap: 3px; min-height: 30px; font-size: .84rem; font-weight: 600; letter-spacing: .02em; color: #fff; white-space: nowrap; transition: color .25s var(--ease); }
@@ -247,14 +247,19 @@ html.is-locked .ld-modal { overscroll-behavior: contain; }
   .ld-tree-list b { font-size: .78rem; letter-spacing: 0; }
   .ld-tree-root .en { font-size: .94rem; }
 }
-/* 태블릿 세로(681–860px): 운영 브랜드 두 링크를 뿌리 오른쪽에 세로로 쌓아 패널 안에 둠 (첫 링크가 점선 높이) */
-@media (max-width: 860px) and (min-width: 681px) {
+/* 681px 이상: 운영 브랜드 세 링크를 뿌리 오른쪽에 세로로 쌓아 패널 안에 둠 (첫 링크가 점선 높이)
+   — 세 줄(22px × 3) + 위 여백 12px = 뿌리(48px) + 줄기(30px) 높이라, 줄기 · 가로선 위치가 그대로입니다 */
+@media (min-width: 681px) {
   .ld-tree-root { grid-row: 1; }
-  .ld-tree-direct { grid-row: 1 / span 2; align-self: start; grid-template-columns: auto; gap: 0; margin-top: 11px; padding-left: 34px; }
-  .ld-tree-direct::before { top: 13px; width: 22px; }
-  .ld-tree-direct a { min-height: 26px; font-size: .8rem; }
+  .ld-tree-direct { grid-row: 1 / span 2; align-self: start; grid-template-columns: auto; gap: 0; margin-top: 12px; }
+  .ld-tree-direct::before { top: 11px; }
+  .ld-tree-direct a { min-height: 22px; font-size: .8rem; }
   .ld-tree-stem { grid-row: 2; }
   .ld-tree-list { grid-row: 3; }
+}
+@media (max-width: 860px) and (min-width: 681px) {
+  .ld-tree-direct { padding-left: 34px; }
+  .ld-tree-direct::before { width: 22px; }
 }
 @media (max-width: 720px) and (min-width: 681px) { .ld-tree-list b { font-size: .74rem; } }
 @media (max-width: 760px) {
@@ -286,8 +291,8 @@ html.is-locked .ld-modal { overscroll-behavior: contain; }
     content: ""; position: absolute; left: var(--spine); top: 48px; bottom: 22px; width: 1.5px; margin-left: -.75px; background: var(--lc); transform-origin: top center;
   }
   .ld-tree-root { grid-column: 1; }
-  .ld-tree-direct { grid-column: 1; margin-top: 8px; padding-left: calc(var(--spine) + var(--arm) + 4px); }
-  .ld-tree-direct::before { left: var(--spine); width: calc(var(--arm) + 2px); }
+  .ld-tree-direct { grid-column: 1; display: flex; flex-wrap: wrap; margin-top: 8px; padding-left: calc(var(--spine) + var(--arm) + 4px); }
+  .ld-tree-direct::before { left: var(--spine); top: 15px; width: calc(var(--arm) + 2px); } /* 두 줄로 넘어가도 점선은 첫 줄 높이 */
   .ld-tree-stem { display: none; }
   .ld-tree-list { grid-column: 1; width: 100%; grid-template-columns: 1fr; gap: 8px; margin-top: 10px; padding: 0 0 0 calc(var(--spine) + var(--arm)); }
   .ld-tree-list::before { display: none; }
