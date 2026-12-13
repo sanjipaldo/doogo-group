@@ -257,6 +257,12 @@ fieldset.ct-fs + fieldset.ct-fs { margin-top: 40px; border-top: 1px solid var(--
 .ct-fields { display: grid; gap: 24px; }
 .ct-row { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px 20px; }
 .ct-row > .field { align-content: start; }
+/* 문의 카테고리 고르기: 기기마다 다른 기본 모양 대신 입력란과 같은 모양 + 아래 화살표 */
+.ct-select { position: relative; }
+.ct-select .select { appearance: none; -webkit-appearance: none; padding-right: 48px; cursor: pointer; }
+.ct-select .select:invalid { color: var(--muted); }
+.ct-select .select option { color: var(--ink, #0A1426); }
+.ct-select::after { content: ""; position: absolute; right: 20px; top: 50%; width: 9px; height: 9px; margin-top: -7px; border-right: 2px solid currentColor; border-bottom: 2px solid currentColor; transform: rotate(45deg); color: var(--muted); pointer-events: none; }
 .ct-fields .field label { font-size: .95rem; }
 .ct-opt { font-weight: 500; color: var(--muted); font-size: .85rem; }
 .ct-fields .input, .ct-fields .textarea { background: #fff; transition: border-color .2s, box-shadow .2s, background-color .2s; }

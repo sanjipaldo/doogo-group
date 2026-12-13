@@ -3,6 +3,7 @@
    분야 선택(URL ?type= 동기화 · ?type=privacy 개인정보) · 분야별 안내 · 글자 수 · 동의 펼치기
    · 제조(bio) 문의 전용 [선택] 개인정보 국외 이전 동의(overseasConsent)
    · 제출 시 검증 · 전송(FormSubmit → doogobiz@gmail.com, 또는 data-endpoint) · 실패 시 메일 직접 보내기
+   · 받는 항목: 문의 분야 · 문의 카테고리(목적) · 이름 · 회사·브랜드명(선택) · 이메일(필수, 메일의 '답장' 주소) · 연락처(선택) · 문의 내용
    · 접수 완료 화면 · FAQ 아코디언
    ========================================================= */
 (function () {
@@ -42,7 +43,9 @@
   var typeErr = $('#typeErr');
   var nameEl = $('#f-name');
   var companyEl = $('#f-company');
-  var contactEl = $('#f-contact');
+  var catEl = $('#f-cat');
+  var emailEl = $('#f-email');
+  var phoneEl = $('#f-phone');
   var msgEl = $('#f-message');
   var consentEl = $('#f-consent');
   var consentBox = $('.ct-consent');
@@ -63,7 +66,7 @@
      기본: FormSubmit(formsubmit.co)이 문의 내용을 회사 메일(INBOX)로 전달합니다. 별도 서버가 필요 없습니다.
      ※ 첫 실제 접수 때 FormSubmit이 INBOX로 '활성화(Activate)' 메일을 한 번 보냅니다. 그 메일의 버튼을 눌러야
        이후 문의가 메일로 도착합니다.
-     form의 data-endpoint에 다른 주소를 넣으면 그 주소로 원본 JSON(type·name·contact…)을 보냅니다. */
+     form의 data-endpoint에 다른 주소를 넣으면 그 주소로 원본 JSON(type·category·name·email·phone…)을 보냅니다. */
   var INBOX = 'doogobiz@gmail.com';
   // FormSubmit이 활성화 메일에서 준 별칭(이메일 주소 대신 사용 · 페이지 소스에 메일 주소가 드러나지 않음)
   var FS_ALIAS = 'aceef5c71bff1c3bc5b0db0e1bc2c3b7';
@@ -196,10 +199,12 @@
   /* ---------- 단계 2 완료 표시 ---------- */
   function syncStep2() {
     if (!step2) return;
-    var ok = nameEl.value.trim() && isContact(contactEl.value.trim()) && msgEl.value.trim().length >= 10 && consentEl.checked;
+    var ph = phoneEl.value.trim();
+    var ok = catEl.value && nameEl.value.trim() && isEmail(emailEl.value.trim()) && (!ph || isPhone(ph)) && msgEl.value.trim().length >= 10 && consentEl.checked;
     step2.classList.toggle('is-done', !!ok);
   }
-  [nameEl, contactEl].forEach(function (el) { el && el.addEventListener('input', syncStep2); });
+  [nameEl, emailEl, phoneEl].forEach(function (el) { el && el.addEventListener('input', syncStep2); });
+  catEl.addEventListener('change', syncStep2);
 
   /* ---------- 동의 내용 펼치기 (필수 수집·이용 / 선택 국외 이전) ---------- */
   function setDetail(btn, open) {
@@ -234,7 +239,6 @@
     var d = v.replace(/[^0-9]/g, '');
     return d.length >= 9 && d.length <= 13;
   }
-  function isContact(v) { return v.indexOf('@') > -1 ? isEmail(v) : isPhone(v); }
 
   function setError(el, errEl, msg) {
     if (!errEl) return;
@@ -250,12 +254,16 @@
   // 각 필드 검사: 오류 메시지 또는 '' 반환
   var RULES = {
     type: function () { return currentType() ? '' : '문의 분야를 선택해 주세요.'; },
+    category: function () { return catEl.value ? '' : '문의 카테고리를 골라 주세요.'; },
     name: function () { return nameEl.value.trim() ? '' : '이름을 입력해 주세요.'; },
-    contact: function () {
-      var v = contactEl.value.trim();
-      if (!v) return '회신받으실 이메일 또는 연락처를 입력해 주세요.';
-      if (v.indexOf('@') > -1) return isEmail(v) ? '' : '이메일 형식을 확인해 주세요. (예: name@company.com)';
-      return isPhone(v) ? '' : '이메일 또는 전화번호 형식을 확인해 주세요. (예: 010-0000-0000)';
+    email: function () {
+      var v = emailEl.value.trim();
+      if (!v) return '답변받으실 이메일을 입력해 주세요.';
+      return isEmail(v) ? '' : '이메일 형식을 확인해 주세요. (예: name@company.com)';
+    },
+    phone: function () {
+      var v = phoneEl.value.trim();
+      return !v || isPhone(v) ? '' : '전화번호 형식을 확인해 주세요. (예: 010-0000-0000)';
     },
     message: function () {
       var v = msgEl.value.trim();
@@ -267,12 +275,14 @@
   };
   var FIELDS = {
     type: { el: typeGroup, err: typeErr, focus: function () { var r = radios.filter(function (x) { return x.checked; })[0] || radios[0]; r.focus(); } },
+    category: { el: catEl, err: $('#f-cat-err') },
     name: { el: nameEl, err: $('#f-name-err') },
-    contact: { el: contactEl, err: $('#f-contact-err') },
+    email: { el: emailEl, err: $('#f-email-err') },
+    phone: { el: phoneEl, err: $('#f-phone-err') },
     message: { el: msgEl, err: $('#f-message-err') },
     consent: { el: consentEl, err: $('#f-consent-err') }
   };
-  var ORDER = ['type', 'name', 'contact', 'message', 'consent'];
+  var ORDER = ['type', 'category', 'name', 'email', 'phone', 'message', 'consent'];
 
   function validateField(key) {
     var msg = RULES[key]();
@@ -298,11 +308,13 @@
     }
   }
   nameEl.addEventListener('input', function () { clearIfFixed('name'); });
-  contactEl.addEventListener('input', function () { clearIfFixed('contact'); });
+  emailEl.addEventListener('input', function () { clearIfFixed('email'); });
+  phoneEl.addEventListener('input', function () { clearIfFixed('phone'); });
   msgEl.addEventListener('input', function () { clearIfFixed('message'); });
-  [nameEl, contactEl, msgEl].forEach(function (el) {
+  catEl.addEventListener('change', function () { if (submitted) recheck('category'); });
+  [nameEl, emailEl, phoneEl, msgEl].forEach(function (el) {
     el.addEventListener('blur', function () {
-      var key = el === nameEl ? 'name' : el === contactEl ? 'contact' : 'message';
+      var key = el === nameEl ? 'name' : el === emailEl ? 'email' : el === phoneEl ? 'phone' : 'message';
       if (submitted && el.getAttribute('aria-invalid') === 'true') recheck(key);
     });
   });
@@ -341,9 +353,11 @@
     var data = {
       type: v,
       typeLabel: TYPES[v].label,
+      category: catEl.value,
       name: nameEl.value.trim(),
       company: companyEl.value.trim(),
-      contact: contactEl.value.trim(),
+      email: emailEl.value.trim(),
+      phone: phoneEl.value.trim(),
       message: msgEl.value.trim(),
       consent: true,
       // [선택] 개인정보 국외 이전 동의: 제조(bio) 문의에서 체크한 경우만 true (그 밖의 분야는 항상 false)
@@ -403,18 +417,20 @@
     if (data.type !== 'bio') return '해당 없음';
     return data.overseasConsent ? '동의' : '미동의';
   }
-  function mailSubject(data) { return '[두고그룹 홈페이지 문의] ' + data.typeLabel + ' · ' + data.name; }
+  function mailSubject(data) { return '[두고그룹 홈페이지 문의] ' + data.typeLabel + ' · ' + data.category + ' · ' + data.name; }
   function mailPayload(data) {
     var p = {
       _subject: mailSubject(data),
       _template: 'table',
       _captcha: 'false'
     };
-    if (isEmail(data.contact)) p._replyto = data.contact; // 메일의 '답장'이 문의하신 분에게 바로 가도록
+    p._replyto = data.email; // 메일의 '답장'이 문의하신 분에게 바로 가도록
     p['문의 분야'] = data.typeLabel;
+    p['문의 카테고리'] = data.category;
     p['이름'] = data.name;
     p['회사·브랜드명'] = data.company || '-';
-    p['회신 연락처'] = data.contact;
+    p['이메일'] = data.email;
+    p['연락처'] = data.phone || '-';
     p['문의 내용'] = data.message;
     p['개인정보 수집·이용 동의'] = '동의';
     p['국외 이전 동의(제조 문의)'] = xferText(data);
@@ -425,9 +441,11 @@
   function mailtoHref(data) {
     var body = [
       '문의 분야: ' + data.typeLabel,
+      '문의 카테고리: ' + data.category,
       '이름: ' + data.name,
       '회사·브랜드명: ' + (data.company || '-'),
-      '회신 연락처: ' + data.contact,
+      '이메일: ' + data.email,
+      '연락처: ' + (data.phone || '-'),
       '국외 이전 동의(제조 문의): ' + xferText(data),
       '',
       '[문의 내용]',
@@ -472,7 +490,11 @@
     if (!done) return;
     $('[data-sum="type"]', done).textContent = data.typeLabel;
     $('[data-sum="name"]', done).textContent = data.name + (data.company ? ' (' + data.company + ')' : '');
-    $('[data-sum="contact"]', done).textContent = data.contact;
+    $('[data-sum="category"]', done).textContent = data.category;
+    $('[data-sum="email"]', done).textContent = data.email;
+    $('[data-sum="phone"]', done).textContent = data.phone || '-';
+    var pRow = $('[data-sum-row="phone"]', done);
+    if (pRow) pRow.hidden = !data.phone;
     var xRow = $('[data-sum-row="xfer"]', done);
     if (xRow) {
       xRow.hidden = data.type !== 'bio';
